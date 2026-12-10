@@ -17,6 +17,7 @@ QUESTIONS = {
 }
 COOKIE = "wiqaya_session"
 TTL = 8 * 3600
+DUMMY_PASSWORD_HASH = generate_password_hash(secrets.token_urlsafe(32))
 
 @contextmanager
 def db():
@@ -39,7 +40,7 @@ def digest(token):
 
 def user(conn):
     token = request.cookies.get(COOKIE, "")
-    if len(token) != 43:
+    if not re.fullmatch(r"[A-Za-z0-9_-]{43}",token):
         return None
     return conn.execute("SELECT users.* FROM users JOIN sessions ON users.id=sessions.user_id WHERE sessions.token=? AND expiry>?", (digest(token),int(time.time()))).fetchone()
 
@@ -86,7 +87,8 @@ def login():
         return jsonify(error="invalid_credentials"),401
     with db() as conn:
         row=conn.execute("SELECT * FROM users WHERE alias=?",(alias,)).fetchone()
-        if not row or not check_password_hash(row["password"],password):
+        valid=check_password_hash(row["password"] if row else DUMMY_PASSWORD_HASH,password)
+        if not row or not valid:
             return jsonify(error="invalid_credentials"),401
         return issue(conn,row["id"])
 
@@ -130,7 +132,31 @@ def leaderboard():
 def logout():
     with db() as conn:
         conn.execute("DELETE FROM sessions WHERE token=?",(digest(request.cookies.get(COOKIE,"")),))
-    response=jsonify(ok=True);response.delete_cookie(COOKIE,path="/");return response
+    response=jsonify(ok=True);response.delete_cookie(COOKIE,path="/",secure=current_app.config["ACCOUNT_SECURE_COOKIE"],httponly=True,samesite="Strict");return response
+
+@bp.get("/export")
+def export_account():
+    with db() as conn:
+        row=user(conn)
+        if not row:return jsonify(error="login_required"),401
+        done=[r[0] for r in conn.execute("SELECT lesson FROM achievements WHERE user_id=? ORDER BY lesson",(row["id"],))]
+        response=jsonify(alias=row["alias"],public=bool(row["public"]),completed=done,points=len(done)*100)
+        response.headers["Content-Disposition"]="attachment; filename=wiqaya-account.json"
+        return response
+
+@bp.post("/password")
+def change_password():
+    data=payload();old=data.get("current_password");new=data.get("new_password")
+    if not isinstance(old,str) or len(old)>128 or not isinstance(new,str) or not 12<=len(new)<=128 or old==new:
+        return jsonify(error="invalid_credentials"),400
+    with db() as conn:
+        row=user(conn)
+        if not row or not check_password_hash(row["password"],old):
+            return jsonify(error="invalid_credentials"),401
+        changed=conn.execute("UPDATE users SET password=? WHERE id=? AND password=?",(generate_password_hash(new),row["id"],row["password"])).rowcount
+        if changed!=1:return jsonify(error="invalid_credentials"),401
+        conn.execute("DELETE FROM sessions WHERE user_id=?",(row["id"],))
+        return issue(conn,row["id"])
 
 @bp.post("/delete")
 def delete():
@@ -140,4 +166,4 @@ def delete():
         row=user(conn)
         if not row or not check_password_hash(row["password"],password):return jsonify(error="invalid_credentials"),401
         conn.execute("DELETE FROM users WHERE id=?",(row["id"],))
-    response=jsonify(ok=True);response.delete_cookie(COOKIE,path="/");return response
+    response=jsonify(ok=True);response.delete_cookie(COOKIE,path="/",secure=current_app.config["ACCOUNT_SECURE_COOKIE"],httponly=True,samesite="Strict");return response
