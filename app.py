@@ -13,11 +13,15 @@ from collections import defaultdict, deque
 from threading import Lock
 from contextlib import closing
 from itsdangerous import URLSafeTimedSerializer, BadSignature
-from flask import Flask, request, jsonify, send_from_directory
+from flask import Flask, request, jsonify, send_from_directory, abort
+from pathlib import Path
 
 app = Flask(__name__)
 app.config.update(SECRET_KEY=os.environ.get("WIQAYA_SECRET_KEY") or os.urandom(32), MAX_CONTENT_LENGTH=16384)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+SAFETOK_CONTENT = json.loads((Path(BASE_DIR) / "safetok-content.json").read_text(encoding="utf-8"))
+SAFETOK_FILES = {video["filename"] for video in SAFETOK_CONTENT["videos"]}
+app.config["SAFETOK_MEDIA_DIR"] = os.environ.get("SAFETOK_MEDIA_DIR", os.path.join(BASE_DIR, "private_media", "safetok"))
 limits = defaultdict(deque)
 limit_lock = Lock()
 
@@ -49,7 +53,7 @@ def security_headers(response):
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "no-referrer"
     response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
-    response.headers["Content-Security-Policy"] = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+    response.headers["Content-Security-Policy"] = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
     if request.path.startswith("/api/"):
         response.headers["Cache-Control"] = "no-store"
     return response
@@ -243,6 +247,38 @@ def javascript():
 @app.route("/static/js/academy.js")
 def academy_script():
     return send_from_directory(BASE_DIR, "academy.js")
+
+
+@app.get("/static/js/safetok.js")
+def safetok_script():
+    return send_from_directory(BASE_DIR, "safetok.js")
+
+
+@app.get("/static/css/safetok.css")
+def safetok_style():
+    return send_from_directory(BASE_DIR, "safetok.css")
+
+
+@app.get("/static/data/safetok-content.json")
+def safetok_content():
+    return jsonify(SAFETOK_CONTENT)
+
+
+@app.get("/api/safetok/media")
+def safetok_media_status():
+    folder = Path(app.config["SAFETOK_MEDIA_DIR"])
+    return jsonify(videos={name: (folder / name).is_file() and not (folder / name).is_symlink() for name in sorted(SAFETOK_FILES)})
+
+
+@app.get("/media/safetok/<filename>")
+def safetok_media(filename):
+    # No general file-serving endpoint: only the eleven inventoried MP4 files.
+    file = Path(app.config["SAFETOK_MEDIA_DIR"]) / filename
+    if filename not in SAFETOK_FILES or file.is_symlink() or not file.is_file():
+        abort(404)
+    response = send_from_directory(app.config["SAFETOK_MEDIA_DIR"], filename, conditional=True, mimetype="video/mp4")
+    response.headers["Cache-Control"] = "private, max-age=3600"
+    return response
 
 @app.route("/api/scan", methods=["POST"])
 def scan_breach():
@@ -452,4 +488,4 @@ if __name__ == "__main__":
     print("WIQAYA -- Starting server...")
     print("   http://localhost:5000")
     print()
-    app.run(debug=False, host="127.0.0.1", port=5000)
+    app.run(debug=False, host="127.0.0.1", port=int(os.environ.get("WIQAYA_PORT", "5000")))

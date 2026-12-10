@@ -1,0 +1,26 @@
+[
+  {
+    "name": "@fontsource/outfit",
+    "version": "5.3.1",
+    "license": "OFL-1.1",
+    "package_sha256": "b383429d047c76f717baf3d0033c8e75478a56ddf2b2e672b01ad6eaca783d58"
+  },
+  {
+    "name": "@fontsource/ibm-plex-mono",
+    "version": "5.3.2",
+    "license": "OFL-1.1",
+    "package_sha256": "e73bc289e7aa6fce40fd3b2fae6fe7e2d8c1d3398993eecbf2c7f4d7f45ce4a2"
+  },
+  {
+    "name": "@fontsource/noto-kufi-arabic",
+    "version": "5.3.1",
+    "license": "OFL-1.1",
+    "package_sha256": "e1968bd73cce9f0ec3343779fa2d8008516cb01abd6e2877d003825316be9a04"
+  },
+  {
+    "name": "@tabler/icons-webfont",
+    "version": "3.31.0",
+    "license": "MIT",
+    "package_sha256": "635f1f6062490826977a4bc378dc01f37823be8fe19923b9fed83e1f6c2d14ec"
+  }
+]

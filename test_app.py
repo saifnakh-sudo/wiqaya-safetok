@@ -1,6 +1,8 @@
 import os
 import tempfile
 import unittest
+import json
+from types import SimpleNamespace
 from unittest.mock import patch
 import app as module
 import seed_database as seed
@@ -65,6 +67,26 @@ class ApiTests(unittest.TestCase):
         no_bank = module.demo_plan("fr", {"all_exposed_categories":["email"]})
         self.assertIn("Surveiller les opérations", [x["title"] for x in bank["steps"]])
         self.assertNotIn("Surveiller les opérations", [x["title"] for x in no_bank["steps"]])
+    def test_provider_success_without_paid_requests(self):
+        token = self.scan().json["profile_token"]
+        for endpoint, field, content in (("protection-plan", "plan", module.demo_plan("fr")), ("phishing-simulator", "scenarios", module.demo_scenarios("fr"))):
+            response = SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=json.dumps(content)))])
+            with patch.object(module, "reserve_ai_call", return_value=True), patch.object(module, "get_openai_client") as provider:
+                provider.return_value.chat.completions.create.return_value = response
+                result = self.client.post("/api/" + endpoint, json={"profile_token": token})
+                self.assertEqual(result.json["mode"], "ai")
+                self.assertTrue(result.json[field])
+                prompt = str(provider.return_value.chat.completions.create.call_args.kwargs["messages"])
+                self.assertNotIn("DEMO000001", prompt)
+                self.assertNotIn(token, prompt)
+    def test_provider_failure_falls_back_without_disclosing_errors(self):
+        token = self.scan().json["profile_token"]
+        for endpoint in ("protection-plan", "phishing-simulator"):
+            with patch.object(module, "reserve_ai_call", return_value=True), patch.object(module, "get_openai_client", side_effect=RuntimeError("private-provider-detail")):
+                result = self.client.post("/api/" + endpoint, json={"profile_token": token, "language": "ar"})
+                self.assertEqual(result.status_code, 200)
+                self.assertEqual(result.json["mode"], "demo")
+                self.assertNotIn("private-provider-detail", result.get_data(as_text=True))
     def test_stats(self):
         self.assertEqual(self.client.get("/api/stats").json["total_records"],5000)
     def test_rate_limit(self):

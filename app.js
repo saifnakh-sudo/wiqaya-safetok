@@ -7,6 +7,7 @@ function safeLink(value) {
 }
 const STATIC_AR = {"Accueil":"الرئيسية","Scanner":"الفحص","Protection":"الحماية","Simulateur":"المحاكي","Prototype de cybersécurité — Démonstration":"نموذج للأمن السيبراني — عرض تجريبي","Bouclier d'Identite Post-Fuite":"درع حماية الهوية بعد التسريب","Alimente par l'Intelligence Artificielle":"مدعوم بالذكاء الاصطناعي","Inspiré des risques de fuite de données au Maroc, WIQAYA illustre comment comprendre une exposition simulée et mieux se protéger.":"وقاية نموذج مستوحى من مخاطر تسريب البيانات في المغرب لفهم التعرض الافتراضي وحماية الهوية.","Enregistrements":"سجلات اصطناعية","Cas critiques":"حالات حرجة","Sources simulées":"مصادر افتراضية","Verifier mon exposition":"فحص التعرض الافتراضي","CNSS Breach":"تسريب CNSS افتراضي","OFPPT Breach":"تسريب OFPPT افتراضي","Cas simulé":"حالة افتراضية","Comment ca marche":"كيف يعمل","Trois modules de protection":"ثلاث وحدات للحماية","Scanner d'Exposition":"فحص التعرض","Testez un identifiant fictif dans une base de démonstration. Score de risque instantane avec detail des donnees exposees.":"اختبر معرفاً افتراضياً للحصول على مؤشر المخاطر وأنواع البيانات المعرضة.","Plan de Protection IA":"خطة الحماية بالذكاء الاصطناعي","Plan d’action personnalisé (IA ou démonstration), aligne sur les lois marocaines 09-08 et 05-20.":"خطة توعوية شخصية بالذكاء الاصطناعي أو في الوضع التجريبي تستند إلى الإطار القانوني المغربي.","Simulateur de Phishing":"محاكي التصيد","Exercices interactifs avec scenarios d'arnaque realistes ciblant vos donnees exposees.":"تمارين توعوية تفاعلية حول مخاطر التصيد.","Cadre juridique":"الإطار القانوني","Loi 09-08 -- Loi 05-20 -- CNDP -- DGSSI":"القانون 09-08 والقانون 05-20 وCNDP وDGSSI","Alimente par l'IA":"مدعوم بالذكاء الاصطناعي","GPT-4o si configuré ; mode démo sinon":"GPT-4o عند الإعداد، وإلا فالوضع التجريبي","100% synthetique":"بيانات اصطناعية بالكامل","Aucune donnee reelle utilisee":"لا تستخدم بيانات شخصية حقيقية","Verifiez votre exposition":"افحص التعرض الافتراضي","Démonstration uniquement : ne saisissez aucune donnée réelle. Utilisez un identifiant DEMO ou une adresse example.invalid.":"عرض تجريبي فقط: لا تدخل بيانات حقيقية. استخدم معرف DEMO أو بريداً من example.invalid.","Numero CIN":"معرف افتراضي","Adresse Email":"بريد افتراضي","Analyser":"تحليل","Charger un CIN de demo":"تحميل معرف تجريبي","Données synthétiques uniquement":"بيانات اصطناعية فقط","Votre plan personnalise":"خطتك الشخصية","L'IA genere un plan d'action adapte a votre profil, base sur le cadre juridique marocain.":"خطة توعوية تتكيف مع ملف المخاطر الافتراضي، مع مراعاة الإطار المغربي.","Aucun profil de risque":"لا يوجد ملف مخاطر","Effectuez d'abord un scan pour obtenir votre profil de risque.":"أجرِ فحصاً أولاً للحصول على ملف المخاطر.","Aller au Scanner":"الانتقال إلى الفحص","Detectez les arnaques":"تعرف على الاحتيال","Scenarios de phishing realistes bases sur vos donnees exposees. Testez vos reflexes!":"اختبر مهاراتك من خلال سيناريوهات توعوية افتراضية."};
 Object.assign(STATIC_AR, {"Académie":"الأكاديمية","Académie WIQAYA":"أكاديمية وقاية","Apprendre. Prévenir.":"تعلم. الوقاية.","Se protéger. Se rétablir.":"الحماية. التعافي.","Une plateforme citoyenne pour apprendre les bons réflexes, comprendre une exposition simulée et agir en toute confiance.":"منصة لتعلم السلوك الآمن وفهم التعرض الافتراضي والتصرف بثقة.","Un parcours de cybersécurité":"مسار الأمن السيبراني","Apprenez les bons réflexes avec des histoires interactives, des défis et des badges.":"تعلم السلوك الآمن عبر قصص وتحديات وشارات تفاعلية."});
+Object.assign(STATIC_AR, {"SAFETOK · Académie WIQAYA":"SAFETOK · أكاديمية وقاية","Les vidéos et quiz du véritable SAFETOK, ses conseils, badges et défis, dans votre parcours WIQAYA.":"فيديوهات سيفتوك الأصلية واختباراته ونصائحه وشاراته وتحدياته ضمن مسار وقاية."});
 const translatedNodes = new WeakMap();
 function localizeStatic() {
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -107,6 +108,7 @@ function t(key) {
 }
 
 function showScreen(screen) {
+    if (screen !== "academy") document.querySelectorAll("#academyRoot video").forEach(video => video.pause());
     currentScreen = screen;
     document.querySelectorAll(".screen").forEach(function(s) { s.classList.remove("active"); });
     var target = document.getElementById("screen-" + screen);
@@ -291,7 +293,7 @@ function renderScanResults(data, container) {
         '<button class="btn-secondary" data-action="screen" data-target="phishing">' +
         '<i class="ti ti-fish-hook"></i> ' + t("runSimulator") + '</button></div>';
 
-    html += '<button class="btn-secondary" data-action="screen" data-target="academy">' + (currentLanguage === "ar" ? "دروس موصى بها" : "Mes leçons recommandées") + '</button>';
+    html += '<button class="btn-secondary" data-action="screen" data-target="academy">' + (currentLanguage === "ar" ? "تعلم مع سيفتوك" : "Apprendre avec SAFETOK") + '</button>';
     container.innerHTML = html;
 }
 
