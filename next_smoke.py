@@ -17,7 +17,7 @@ def main():
             with sync_playwright() as p:
                 browser=p.chromium.launch()
                 for width,height in [(1440,900),(390,844)]:
-                    page=browser.new_page(viewport={"width":width,"height":height})
+                    page=browser.new_page(viewport={"width":width,"height":height},accept_downloads=True)
                     errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
                     page.route("**/*",lambda r:r.continue_() if r.request.url.startswith("http://127.0.0.1:5000/") else r.abort())
                     page.goto("http://127.0.0.1:5000/")
@@ -48,6 +48,13 @@ def main():
                     expect(page.locator("#accountRoot h2").first).to_have_text(f"demo_{width}")
                     page.locator("#accountRoot input[type=checkbox]").check()
                     expect(page.locator(".rank-list")).to_contain_text(f"demo_{width}")
+                    with page.expect_download() as exported:
+                        page.get_by_role("link",name="Exporter mes données de compte").click()
+                    assert exported.value.suggested_filename=="wiqaya-account.json"
+                    page.get_by_placeholder("Mot de passe actuel").fill("a-long-test-password")
+                    page.get_by_placeholder("Nouveau mot de passe").fill("another-long-test-password")
+                    page.get_by_role("button",name="Mettre à jour",exact=True).click()
+                    expect(page.locator("#accountRoot")).to_contain_text("autres sessions fermées")
                     page.locator('[data-action="language"][data-target="ar"]').click()
                     expect(page.locator("html")).to_have_attribute("dir","rtl")
                     page.screenshot(path=f"browser-evidence/{width}-community.png",full_page=True)
