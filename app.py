@@ -84,7 +84,7 @@ def trusted_profile(data):
 
 DB_PATH = os.path.join(os.path.dirname(__file__), "wiqaya.db")
 
-OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "")
+OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "").strip()
 # Global per-process cap protects a local demonstration from repeated paid requests.
 AI_CALL_LIMIT = max(0, min(100, int(os.environ.get("WIQAYA_AI_CALL_LIMIT", "20"))))
 ai_calls = 0
@@ -101,6 +101,43 @@ def reserve_ai_call():
 def get_openai_client():
     from openai import OpenAI
     return OpenAI(api_key=OPENAI_API_KEY, timeout=20.0, max_retries=0)
+
+
+def ai_blocked_reason():
+    if not OPENAI_API_KEY:
+        return "missing_key"
+    if AI_CALL_LIMIT == 0:
+        return "disabled"
+    return "call_limit"
+
+
+def ai_failure_reason(error):
+    """Return only fixed codes; provider error text may contain credentials."""
+    if isinstance(error, ModuleNotFoundError) and error.name == "openai":
+        return "sdk_missing"
+    if type(error).__name__ == "APITimeoutError" or isinstance(error, TimeoutError):
+        return "timeout"
+    if type(error).__name__ == "APIConnectionError":
+        return "connection"
+    status = getattr(error, "status_code", None)
+    if status == 401:
+        return "authentication"
+    if status == 403:
+        return "access_denied"
+    if status == 404:
+        return "model_unavailable"
+    if status == 429:
+        code = getattr(error, "code", None)
+        if code in ("insufficient_quota", "credit_balance_exhausted", "organization_usage_limit_exceeded", "organization_spend_limit_exceeded", "project_spend_limit_exceeded", "api_key_spend_limit_exceeded"):
+            return "quota"
+        return "rate_limit"
+    if status == 400:
+        return "invalid_request"
+    if isinstance(status, int) and status >= 500:
+        return "provider_unavailable"
+    if isinstance(error, (ValueError, TypeError, IndexError)):
+        return "invalid_response"
+    return "provider_error"
 
 
 def get_db():
@@ -370,7 +407,7 @@ def generate_protection_plan():
 Genere un plan de protection personnalise pour ce citoyen."""
 
     if not reserve_ai_call():
-        return jsonify(success=True, plan=demo_plan(language, risk_profile), mode="demo")
+        return jsonify(success=True, plan=demo_plan(language, risk_profile), mode="demo", mode_reason=ai_blocked_reason())
     try:
         client = get_openai_client()
         response = client.chat.completions.create(
@@ -392,8 +429,8 @@ Genere un plan de protection personnalise pour ce citoyen."""
         plan["resources"] = demo_plan(language)["resources"]
         return jsonify({"success": True, "plan": plan, "mode": "ai"})
 
-    except Exception:
-        return jsonify(success=True, plan=demo_plan(language, risk_profile), mode="demo")
+    except Exception as error:
+        return jsonify(success=True, plan=demo_plan(language, risk_profile), mode="demo", mode_reason=ai_failure_reason(error))
 
 
 @app.route("/api/phishing-simulator", methods=["POST"])
@@ -426,7 +463,7 @@ def generate_phishing_scenarios():
 Genere trois exemples fictifs de sensibilisation, dont au moins un légitime et un suspect, sans liens actifs, coordonnées, données personnelles, demandes détaillées de secrets ni instructions de fraude."""
 
     if not reserve_ai_call():
-        return jsonify(success=True, scenarios=demo_scenarios(language), mode="demo")
+        return jsonify(success=True, scenarios=demo_scenarios(language), mode="demo", mode_reason=ai_blocked_reason())
     try:
         client = get_openai_client()
         response = client.chat.completions.create(
@@ -448,8 +485,8 @@ Genere trois exemples fictifs de sensibilisation, dont au moins un légitime et 
             raise ValueError("Invalid quiz structure")
         return jsonify({"success": True, "scenarios": scenarios, "mode": "ai"})
 
-    except Exception:
-        return jsonify(success=True, scenarios=demo_scenarios(language), mode="demo")
+    except Exception as error:
+        return jsonify(success=True, scenarios=demo_scenarios(language), mode="demo", mode_reason=ai_failure_reason(error))
 
 
 @app.route("/api/stats", methods=["GET"])

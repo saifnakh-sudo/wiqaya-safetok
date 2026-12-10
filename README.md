@@ -43,6 +43,10 @@ Restart the app or choose **Actualiser les médias** after importing. `SAFETOK_M
 
 ## Optional AI
 
+Use `.\RUN_WIQAYA.cmd` in the project terminal to launch with the prepared Python environment. It prefers the project's `.venv`, then the adjacent prepared `.venv`, and checks that Flask and OpenAI are installed. It preserves the API key and explicit request limit from the current terminal; no key is written to disk. `RUN_WIQAYA.cmd --check` verifies dependencies without starting the server or sending API requests. The default launcher port is 5050 and its default allowance is four AI attempts per server process.
+
+AI fallback messages now identify missing credentials, a disabled/exhausted request allowance, a missing OpenAI package, authentication, account spending/credit limits, temporary rate limits, model access, network failures and invalid provider output. Only fixed explanatory messages are shown; raw provider errors and keys are never included. After correcting terminal variables, stop and restart the server, refresh the browser, and run a fresh synthetic scan.
+
 Free demonstration mode works without `OPENAI_API_KEY`. A server-side key enables the existing provider modules. Keep keys out of source and exports. Set `WIQAYA_AI_CALL_LIMIT=0` to force free fallback even if a key exists. The default 20-request allowance is per server process, resets on restart, and is not a monetary billing limit. Provider retries remain disabled. The Academy never calls the AI provider.
 
 ## Validation

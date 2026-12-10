@@ -331,7 +331,7 @@ async function generateProtectionPlan() {
         }
         if (token !== lastScanResult?.profile_token || language !== currentLanguage) return;
         renderProtectionPlan(data.plan, container);
-        showMode(container, data.mode);
+        showMode(container, data.mode, data.mode_reason);
     } catch (err) {
         if (token !== lastScanResult?.profile_token || language !== currentLanguage) return;
         container.innerHTML = renderError(err.message);
@@ -407,7 +407,7 @@ async function generatePhishingScenarios() {
         }
         if (token !== lastScanResult?.profile_token || language !== currentLanguage) return;
         renderPhishingScenarios(data.scenarios, container);
-        showMode(container, data.mode);
+        showMode(container, data.mode, data.mode_reason);
     } catch (err) {
         if (token !== lastScanResult?.profile_token || language !== currentLanguage) return;
         container.innerHTML = renderError(err.message);
@@ -538,10 +538,35 @@ function capitalize(str) {
     return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
 }
 
-function showMode(container, mode) {
+const AI_MODE_REASONS = {
+    missing_key: ["Aucune clé API n’était configurée au démarrage. Configurez-la dans ce terminal, puis redémarrez WIQAYA.", "لم يكن مفتاح API مضبوطاً عند التشغيل. اضبطه في هذه الطرفية ثم أعد تشغيل وقاية."],
+    disabled: ["L’IA est désactivée : WIQAYA_AI_CALL_LIMIT vaut 0. Définissez une limite positive avant de redémarrer.", "الذكاء الاصطناعي معطل لأن WIQAYA_AI_CALL_LIMIT يساوي 0. اضبط حداً موجباً قبل إعادة التشغيل."],
+    call_limit: ["Le nombre maximal de tentatives IA de cette session est atteint, y compris les tentatives échouées. Vérifiez la configuration avant de redémarrer.", "بلغت هذه الجلسة حد محاولات الذكاء الاصطناعي بما فيها المحاولات الفاشلة. تحقق من الإعدادات قبل إعادة التشغيل."],
+    sdk_missing: ["Le module OpenAI manque dans le Python utilisé par le serveur. Arrêtez le serveur puis lancez RUN_WIQAYA.cmd depuis le dossier du projet.", "مكتبة OpenAI غير مثبتة في بيئة Python المستخدمة. أوقف الخادم ثم شغل RUN_WIQAYA.cmd من مجلد المشروع."],
+    authentication: ["OpenAI a refusé l’authentification. Vérifiez votre clé API et redémarrez le serveur après correction.", "رفضت OpenAI المصادقة. تحقق من مفتاح API وأعد تشغيل الخادم بعد التصحيح."],
+    quota: ["OpenAI signale un crédit épuisé ou une limite de dépenses atteinte. Vérifiez la facturation et les limites du projet avant de réessayer.", "أبلغت OpenAI عن نفاد الرصيد أو بلوغ حد الإنفاق. تحقق من الفوترة وحدود المشروع قبل المحاولة مجدداً."],
+    rate_limit: ["OpenAI limite temporairement les requêtes. Attendez avant de réessayer.", "تحد OpenAI من الطلبات مؤقتاً. انتظر قبل إعادة المحاولة."],
+    access_denied: ["OpenAI refuse l’accès avec cette configuration. Vérifiez les autorisations et restrictions de votre projet.", "ترفض OpenAI الوصول بهذا الإعداد. تحقق من صلاحيات المشروع وقيوده."],
+    model_unavailable: ["Le modèle demandé n’est pas accessible à votre projet OpenAI. Vérifiez son accès dans les paramètres du projet.", "النموذج المطلوب غير متاح لمشروع OpenAI. تحقق من إتاحته في إعدادات المشروع."],
+    invalid_request: ["OpenAI a refusé les paramètres de la requête. La configuration du modèle doit être vérifiée.", "رفضت OpenAI إعدادات الطلب. يجب التحقق من إعداد النموذج."],
+    connection: ["Connexion à OpenAI impossible. Vérifiez la connexion réseau, le proxy ou le pare-feu.", "تعذر الاتصال بـ OpenAI. تحقق من الشبكة أو الوكيل أو جدار الحماية."],
+    timeout: ["OpenAI n’a pas répondu à temps. Réessayez plus tard.", "لم تستجب OpenAI في الوقت المحدد. حاول لاحقاً."],
+    invalid_response: ["La réponse IA n’a pas passé la validation. Le contenu de démonstration reste disponible.", "لم تجتز استجابة الذكاء الاصطناعي التحقق. يبقى المحتوى التجريبي متاحاً."],
+    provider_unavailable: ["OpenAI est temporairement indisponible. Réessayez plus tard.", "خدمة OpenAI غير متاحة مؤقتاً. حاول لاحقاً."],
+    provider_error: ["Une erreur empêche l’activation de l’IA. Vérifiez l’environnement Python et la configuration du service.", "يمنع خطأ تشغيل الذكاء الاصطناعي. تحقق من بيئة Python وإعدادات الخدمة."]
+};
+
+function showMode(container, mode, reason) {
     var note = document.createElement("p");
-    note.className = "scan-note";
+    note.className = "scan-note ai-status " + (mode === "ai" ? "ai-active" : "ai-demo");
+    note.setAttribute("role", "status");
     note.textContent = mode === "ai" ? (currentLanguage === "ar" ? "محتوى مولد بالذكاء الاصطناعي" : "Contenu généré par IA") : (currentLanguage === "ar" ? "وضع تجريبي بدون الذكاء الاصطناعي" : "Mode démonstration — contenu prédéfini, sans IA");
+    if (mode !== "ai" && Object.prototype.hasOwnProperty.call(AI_MODE_REASONS, reason)) {
+        note.dataset.reason = reason;
+        const detail = document.createElement("span");
+        detail.textContent = AI_MODE_REASONS[reason][currentLanguage === "ar" ? 1 : 0];
+        note.append(detail);
+    }
     container.prepend(note);
 }
 

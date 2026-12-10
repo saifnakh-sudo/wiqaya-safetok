@@ -87,6 +87,39 @@ class ApiTests(unittest.TestCase):
                 self.assertEqual(result.status_code, 200)
                 self.assertEqual(result.json["mode"], "demo")
                 self.assertNotIn("private-provider-detail", result.get_data(as_text=True))
+    def test_configuration_fallback_reasons(self):
+        token = self.scan().json["profile_token"]
+        for key, cap, used, reason in (("", 4, 0, "missing_key"), ("test-placeholder", 0, 0, "disabled"), ("test-placeholder", 4, 4, "call_limit")):
+            for endpoint in ("protection-plan", "phishing-simulator"):
+                with patch.object(module, "OPENAI_API_KEY", key), patch.object(module, "AI_CALL_LIMIT", cap), patch.object(module, "ai_calls", used), patch.object(module, "get_openai_client") as provider:
+                    result = self.client.post("/api/" + endpoint, json={"profile_token": token})
+                    self.assertEqual(result.json["mode_reason"], reason)
+                    self.assertEqual(result.json["mode"], "demo")
+                    provider.assert_not_called()
+    def test_provider_errors_have_safe_actionable_reasons(self):
+        token = self.scan().json["profile_token"]
+        cases = [(ModuleNotFoundError("private-provider-detail", name="openai"), "sdk_missing"), (TimeoutError("private-provider-detail"), "timeout")]
+        for status, code, reason in ((401, None, "authentication"), (403, None, "access_denied"), (404, None, "model_unavailable"), (429, "insufficient_quota", "quota"), (429, "api_key_spend_limit_exceeded", "quota"), (429, None, "rate_limit"), (400, None, "invalid_request"), (503, None, "provider_unavailable")):
+            error = RuntimeError("private-provider-detail")
+            error.status_code, error.code = status, code
+            cases.append((error, reason))
+        for error, reason in cases:
+            for endpoint in ("protection-plan", "phishing-simulator"):
+                module.limits.clear()
+                with patch.object(module, "reserve_ai_call", return_value=True), patch.object(module, "get_openai_client", side_effect=error):
+                    result = self.client.post("/api/" + endpoint, json={"profile_token": token})
+                    self.assertEqual(result.status_code, 200)
+                    self.assertEqual(result.json["mode_reason"], reason)
+                    self.assertNotIn("private-provider-detail", result.get_data(as_text=True))
+    def test_invalid_ai_output_is_explained(self):
+        token = self.scan().json["profile_token"]
+        response = SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content="private-provider-detail"))])
+        for endpoint in ("protection-plan", "phishing-simulator"):
+            with patch.object(module, "reserve_ai_call", return_value=True), patch.object(module, "get_openai_client") as provider:
+                provider.return_value.chat.completions.create.return_value = response
+                result = self.client.post("/api/" + endpoint, json={"profile_token": token})
+                self.assertEqual(result.json["mode_reason"], "invalid_response")
+                self.assertNotIn("private-provider-detail", result.get_data(as_text=True))
     def test_stats(self):
         self.assertEqual(self.client.get("/api/stats").json["total_records"],5000)
     def test_rate_limit(self):

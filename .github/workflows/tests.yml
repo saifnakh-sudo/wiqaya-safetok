@@ -17,6 +17,7 @@ jobs:
       - run: pip install pip-audit playwright && pip-audit -r requirements.txt
       - run: python -m playwright install --with-deps chromium
       - run: python browser_smoke.py
+      - run: python ai_status_smoke.py
       - run: python academy_smoke.py
       - run: python safetok_smoke.py
       - uses: actions/upload-artifact@v4

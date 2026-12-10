@@ -39,6 +39,7 @@ def main():
                 page.locator('[data-action="language"][data-target="fr"]').click()
                 page.locator(".scan-actions [data-target=plan]").click()
                 expect(page.locator(".plan-step").first).to_be_visible()
+                expect(page.locator('.ai-status[data-reason="missing_key"]')).to_contain_text("Aucune clé API")
                 page.screenshot(path=f"browser-evidence/{width}-plan.png", full_page=True, animations="disabled")
                 page.evaluate("showScreen('phishing')")
                 expect(page.locator(".scenario").first).to_be_visible()
