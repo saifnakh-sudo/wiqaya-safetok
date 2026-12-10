@@ -13,14 +13,19 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements.txt
       - run: python -m unittest -v
-      - run: node --check app.js && node --check academy.js
+      - run: node --check app.js && node --check academy.js && node --check next.js
       - run: pip install pip-audit playwright && pip-audit -r requirements.txt
       - run: python -m playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: pip install Pillow && python generate_media.py
       - run: python browser_smoke.py
       - run: python academy_smoke.py
+      - run: python next_smoke.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: unified-browser-evidence
-          path: browser-evidence/
+          path: |
+            browser-evidence/
+            media/
           retention-days: 7

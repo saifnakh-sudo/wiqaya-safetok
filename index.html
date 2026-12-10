@@ -31,6 +31,9 @@
             <span class="brand-ar">وقاية</span>
         </div>
         <div class="nav-links" id="navLinks">
+<a href="#" class="nav-link" data-screen="dashboard" data-action="screen" data-target="dashboard"><span>Tableau de bord</span></a>
+<a href="#" class="nav-link" data-screen="stories" data-action="screen" data-target="stories"><span>Vidéos</span></a>
+<a href="#" class="nav-link" data-screen="account" data-action="screen" data-target="account"><span>Compte</span></a>
 <a href="#" class="nav-link" data-screen="academy" data-action="screen" data-target="academy"><span>Académie</span></a>
             <a href="#" class="nav-link active" data-screen="landing" data-action="screen" data-target="landing"><i class="ti ti-home"></i><span>Accueil</span></a>
             <a href="#" class="nav-link" data-screen="scanner" data-action="screen" data-target="scanner"><i class="ti ti-radar-2"></i><span>Scanner</span></a>
@@ -80,6 +83,7 @@
                 </div>
             </div>
             <div class="hero-cta anim-up" style="--d:.6s">
+<button class="btn-secondary" data-action="screen" data-target="dashboard">Mon tableau de bord</button>
                 <button class="btn-hero" data-action="screen" data-target="scanner">
                     <span class="btn-hero-glow"></span>
                     <i class="ti ti-radar-2"></i>
@@ -143,6 +147,9 @@
         </div>
     </div>
 </section>
+<section class="screen" id="screen-dashboard"><div class="screen-inner" id="dashboardRoot"></div></section>
+<section class="screen" id="screen-stories"><div class="screen-inner" id="storiesRoot"></div></section>
+<section class="screen" id="screen-account"><div class="screen-inner" id="accountRoot"></div></section>
 <section class="screen" id="screen-academy"><div class="screen-inner" id="academyRoot"></div></section>
 <section class="screen" id="screen-scanner">
     <div class="screen-inner">
@@ -221,5 +228,6 @@
 
 <script src="/static/js/app.js"></script>
 <script src="/static/js/academy.js"></script>
+<script src="/static/js/next.js"></script>
 </body>
 </html>

@@ -15,3 +15,6 @@ Open http://127.0.0.1:5000. Use only DEMO000001 or demo000001@example.invalid. A
 
 ## Validation
 Python unittest, JS syntax, pip-audit, Chromium desktop/mobile original workflow and integrated Academy smoke test. No claim of production certification. Original source imported from wiqaya commit 5ca6035b0d1ec6e1bd528138b632ad7fa65028e8. Existing copyright retained. New repository public as created by owner.
+
+## Next edition (development branch)
+Dashboard, 12 bilingual lessons in three paths, 3 original silent motion-card videos in each language (20 seconds each), pseudonymous accounts and an opt-in leaderboard shared across users of the same server. Generate videos before running: install FFmpeg and DejaVu fonts on Linux, `pip install Pillow`, then `python generate_media.py`. CI generates and uploads video files. No audio or real footage. Account scores are awarded once per correct answer by the server; quiz answers are public educational content, not cheating-resistant. Local progress and account progress are separate. Users can withdraw from rankings or delete accounts. For HTTPS set WIQAYA_HTTPS=1; do not publicly deploy the Flask development server. Production requires TLS, shared rate limiting, backups, account recovery and a separate deployment security review. No paid API requests in CI.

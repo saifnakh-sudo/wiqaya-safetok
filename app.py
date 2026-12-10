@@ -18,6 +18,9 @@ from flask import Flask, request, jsonify, send_from_directory
 app = Flask(__name__)
 app.config.update(SECRET_KEY=os.environ.get("WIQAYA_SECRET_KEY") or os.urandom(32), MAX_CONTENT_LENGTH=16384)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+from accounts import bp as account_bp
+app.config.update(ACCOUNT_DB=os.environ.get("WIQAYA_ACCOUNT_DB",os.path.join(BASE_DIR,"accounts.db")), ACCOUNT_SECURE_COOKIE=os.environ.get("WIQAYA_HTTPS")=="1")
+app.register_blueprint(account_bp)
 limits = defaultdict(deque)
 limit_lock = Lock()
 
@@ -29,7 +32,7 @@ def protect_api():
         return jsonify(error="JSON requis"), 415
     now = time.monotonic()
     key = (request.remote_addr or "local", request.path)
-    limit = 8 if request.path in ("/api/protection-plan", "/api/phishing-simulator") else 60
+    limit = 5 if request.path in ("/api/account/login","/api/account/register","/api/account/delete") else 8 if request.path in ("/api/protection-plan", "/api/phishing-simulator") else 60
     with limit_lock:
         for old in list(limits):
             if not limits[old] or now - limits[old][-1] >= 60:
@@ -49,7 +52,7 @@ def security_headers(response):
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "no-referrer"
     response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
-    response.headers["Content-Security-Policy"] = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+    response.headers["Content-Security-Policy"] = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
     if request.path.startswith("/api/"):
         response.headers["Cache-Control"] = "no-store"
     return response
@@ -243,6 +246,16 @@ def javascript():
 @app.route("/static/js/academy.js")
 def academy_script():
     return send_from_directory(BASE_DIR, "academy.js")
+
+@app.route("/static/js/next.js")
+def next_script():
+    return send_from_directory(BASE_DIR,"next.js")
+
+@app.route("/media/<name>")
+def educational_media(name):
+    if not re.fullmatch(r"(password|phishing|recovery)-(fr|ar)\\.(webm|vtt)",name):
+        return "",404
+    return send_from_directory(os.path.join(BASE_DIR,"media"),name)
 
 @app.route("/api/scan", methods=["POST"])
 def scan_breach():
