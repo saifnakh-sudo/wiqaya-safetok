@@ -1,0 +1,11 @@
+# Competition hardening review
+
+Scope: source review of original eight files. Original main preserved. Changes: local-only Flask development server, explicit asset routes, synthetic-only identifiers, signed short-lived risk metadata, JSON validation, request limits, rate limits, no-store headers, generic errors, HTML escaping for AI content, official resource allowlist, demo fallback, deterministic seed, explicit reset, removal of prior competition branding, regression tests, balanced quiz and a category-driven recovery checklist with privacy-preserving local text export. Copyright unchanged.
+
+Remaining: run CI for latest changes and browser checks; live AI output requires a configured key; verify Arabic localization visually, dependency lock and vulnerability scan, replace external fonts/icons with vetted local assets, distributed rate limiting and production server if deployed. Legal claims must be verified before public presentation. No actual breach lookup is provided. Current rate limiting is process-local, not production protection. Risk scores are illustrative heuristics, not calibrated probabilities.
+
+Follow-up: delegated keyboard-accessible controls, strict script CSP (no inline JS), bilingual static content and dynamic labels, preservation of checklist progress when switching language, removal of unverified legal addresses, pinned external icon stylesheet. CDN assets still require connectivity; CSS inline styles remain permitted.
+
+Validation follow-up: Added desktop/mobile Chromium smoke tests with third-party asset requests blocked, dependency auditing, and a secret-scoped live API smoke test (one request per AI module, no retries). Live testing runs only on pushes to the designated development branch. Review results before merge. No credential values or generated content are printed.
+
+Validated baseline commit 205ab5ed: 10/10 backend tests, two live AI calls, Chromium desktop/mobile smoke tests and pip-audit (no known vulnerabilities reported), in Actions run 48429131121. Follow-up adds a per-process paid AI call cap, category-aware offline plans, risk-score caveat and browser screenshot artifacts. New tests still require CI confirmation. Live API calls intentionally skipped for this non-AI-provider change to avoid unnecessary charges; no real user identifiers used.
