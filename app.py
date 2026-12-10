@@ -32,7 +32,7 @@ def protect_api():
         return jsonify(error="JSON requis"), 415
     now = time.monotonic()
     key = (request.remote_addr or "local", request.path)
-    limit = 5 if request.path in ("/api/account/login","/api/account/register","/api/account/delete") else 8 if request.path in ("/api/protection-plan", "/api/phishing-simulator") else 60
+    limit = 5 if request.path in ("/api/account/login","/api/account/register","/api/account/delete","/api/account/password") else 8 if request.path in ("/api/protection-plan", "/api/phishing-simulator") else 60
     with limit_lock:
         for old in list(limits):
             if not limits[old] or now - limits[old][-1] >= 60:
@@ -63,6 +63,8 @@ def too_large(_):
 
 @app.errorhandler(sqlite3.Error)
 def database_error(_):
+    if request.path.startswith("/api/account/"):
+        return jsonify(error="account_service_unavailable"),503
     return jsonify(error="Base de démonstration indisponible. Lancez seed_database.py."), 503
 
 def read_payload():
