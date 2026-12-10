@@ -333,3 +333,5 @@ input{font-family:var(--font)}
 
 #accountRoot .ac-panel input[type=password]{display:block;width:100%;margin:8px 0;padding:12px;background:var(--bg-2);border:1px solid var(--glass-border);border-radius:8px;color:var(--text)}
 #accountRoot a[download]{display:inline-flex;margin:10px 0}
+
+.ac-search{display:block;width:100%;padding:14px 16px;margin:16px 0;background:var(--bg-2);color:var(--text);border:1px solid var(--glass-border);border-radius:12px;font:inherit}.ac-search::placeholder{color:var(--text-2)}
