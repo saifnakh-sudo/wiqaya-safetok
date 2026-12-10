@@ -21,3 +21,6 @@ Dashboard, 12 bilingual lessons in three paths, 3 original silent motion-card vi
 
 ## Ready-to-run package
 Download the **WIQAYA-ready-to-run** artifact from a successful GitHub Actions run. It contains a ZIP with all six videos and captions already generated, so no FFmpeg or Pillow installation is required for normal use. Extract the inner ZIP and on Windows run START_WINDOWS.bat, or install requirements and run `python run_wiqaya.py`. The first dependency installation needs internet; the educational videos and demo modules do not need paid AI. The GitHub workflow artifacts expire after their retention period; regenerate from source with CI or generate_media.py. See RELEASE_CHECKLIST.md. No secrets or account database are included.
+
+## Account privacy and resilience
+Pseudonymous accounts support minimal JSON data export and password changes that revoke other sessions. The export never includes password hashes or session tokens. An invalid AI call-limit configuration disables paid requests. CI remains offline-provider only. These are local prototype safeguards, not production security certification.
