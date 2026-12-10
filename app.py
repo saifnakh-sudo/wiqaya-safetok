@@ -85,7 +85,13 @@ DB_PATH = os.path.join(os.path.dirname(__file__), "wiqaya.db")
 
 OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "")
 # Global per-process cap protects a local demonstration from repeated paid requests.
-AI_CALL_LIMIT = max(0, min(100, int(os.environ.get("WIQAYA_AI_CALL_LIMIT", "20"))))
+def read_ai_limit():
+    try:
+        return max(0,min(100,int(os.environ.get("WIQAYA_AI_CALL_LIMIT","20"))))
+    except ValueError:
+        return 0
+
+AI_CALL_LIMIT = read_ai_limit()
 ai_calls = 0
 ai_lock = Lock()
 
