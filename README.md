@@ -2,7 +2,7 @@
 
 Apprendre · Prévenir · Se protéger · Se rétablir
 
-A bilingual citizen cybersecurity prototype combining the validated WIQAYA post-breach modules with a newly reconstructed SAFETOK-inspired Academy. Original SAFETOK source and videos were unavailable; the eight lessons are newly authored interactive stories. Local points, badges and milestones are not a global leaderboard.
+A bilingual citizen cybersecurity prototype combining the validated WIQAYA post-breach modules with a newly reconstructed SAFETOK-inspired Academy. Original SAFETOK source and videos were unavailable; the twelve lessons are newly authored interactive stories. Local points, badges and milestones remain separate from optional server-side rankings.
 
 ## Run locally
 

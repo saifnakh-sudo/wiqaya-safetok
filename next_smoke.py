@@ -1,5 +1,11 @@
 import os,subprocess,sys,time,urllib.request,tempfile
 from playwright.sync_api import sync_playwright,expect
+def ready(video):
+    for _ in range(150):
+        if video.evaluate("v=>v.readyState")>=1:return
+        time.sleep(.1)
+    raise AssertionError("Video metadata did not load")
+
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         env=dict(os.environ,WIQAYA_ACCOUNT_DB=tmp+"/accounts.db");env.pop("OPENAI_API_KEY",None)
@@ -20,9 +26,21 @@ def main():
                     page.screenshot(path=f"browser-evidence/{width}-dashboard.png",full_page=True)
                     page.locator('.nav-link[data-target="stories"]').click()
                     expect(page.locator("video")).to_be_visible()
-                    page.wait_for_function("document.querySelector('video').readyState >= 1")
-                    assert page.locator("video").evaluate("v=>v.duration")>=19
+                    video=page.locator("video")
+                    ready(video)
+                    assert video.evaluate("v=>v.duration")>=19
+                    video.evaluate("v=>v.play()")
+                    expect(video).to_have_js_property("paused",False)
+                    page.wait_for_timeout(700)
+                    assert video.evaluate("v=>v.currentTime")>0
+                    video.evaluate("v=>v.pause()")
                     page.screenshot(path=f"browser-evidence/{width}-stories.png",full_page=True)
+                    for _ in range(2):
+                        page.get_by_role("button",name="Suivante",exact=True).click()
+                        ready(page.locator("video"))
+                    page.locator('[data-action="language"][data-target="ar"]').click()
+                    ready(page.locator("video"))
+                    page.locator('[data-action="language"][data-target="fr"]').click()
                     page.locator('.nav-link[data-target="account"]').click()
                     page.locator('input[autocomplete="username"]').fill(f"demo_{width}")
                     page.locator('input[autocomplete="current-password"]').fill("a-long-test-password")

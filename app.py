@@ -253,7 +253,7 @@ def next_script():
 
 @app.route("/media/<name>")
 def educational_media(name):
-    if not re.fullmatch(r"(password|phishing|recovery)-(fr|ar)\\.(webm|vtt)",name):
+    if not re.fullmatch(r"(password|phishing|recovery)-(fr|ar)\.(webm|vtt)",name):
         return "",404
     return send_from_directory(os.path.join(BASE_DIR,"media"),name)
 
