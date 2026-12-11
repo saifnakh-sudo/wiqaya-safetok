@@ -16,7 +16,7 @@ if /i "%~1"=="--check" (
     exit /b 0
 )
 if not defined WIQAYA_PORT set "WIQAYA_PORT=5050"
-if not defined WIQAYA_AI_CALL_LIMIT set "WIQAYA_AI_CALL_LIMIT=4"
+if not defined WIQAYA_AI_CALL_LIMIT set "WIQAYA_AI_CALL_LIMIT=unlimited"
 if not exist "wiqaya.db" (
     "%WIQAYA_PYTHON%" seed_database.py
     if errorlevel 1 (

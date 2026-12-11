@@ -85,15 +85,20 @@ def trusted_profile(data):
 DB_PATH = os.path.join(os.path.dirname(__file__), "wiqaya.db")
 
 OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "").strip()
-# Global per-process cap protects a local demonstration from repeated paid requests.
-AI_CALL_LIMIT = max(0, min(100, int(os.environ.get("WIQAYA_AI_CALL_LIMIT", "20"))))
+def parse_ai_call_limit(value):
+    """An explicit zero disables AI; unlimited removes the total application cap."""
+    value = value.strip().lower()
+    return None if value == "unlimited" else max(0, int(value))
+
+
+AI_CALL_LIMIT = parse_ai_call_limit(os.environ.get("WIQAYA_AI_CALL_LIMIT", "unlimited"))
 ai_calls = 0
 ai_lock = Lock()
 
 def reserve_ai_call():
     global ai_calls
     with ai_lock:
-        if not OPENAI_API_KEY or ai_calls >= AI_CALL_LIMIT:
+        if not OPENAI_API_KEY or (AI_CALL_LIMIT is not None and ai_calls >= AI_CALL_LIMIT):
             return False
         ai_calls += 1
         return True
@@ -523,6 +528,7 @@ if __name__ == "__main__":
         print()
 
     print("WIQAYA -- Starting server...")
-    print("   http://localhost:5000")
+    print("   http://127.0.0.1:" + os.environ.get("WIQAYA_PORT", "5000"))
+    print("   AI total request allowance: " + ("unlimited" if AI_CALL_LIMIT is None else str(AI_CALL_LIMIT)))
     print()
     app.run(debug=False, host="127.0.0.1", port=int(os.environ.get("WIQAYA_PORT", "5000")))

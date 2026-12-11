@@ -62,6 +62,18 @@ class ApiTests(unittest.TestCase):
         with patch.object(module,"OPENAI_API_KEY","test-placeholder"), patch.object(module,"AI_CALL_LIMIT",1), patch.object(module,"ai_calls",0):
             self.assertTrue(module.reserve_ai_call())
             self.assertFalse(module.reserve_ai_call())
+    def test_unlimited_ai_survives_previous_caps(self):
+        with patch.object(module,"OPENAI_API_KEY","test-placeholder"), patch.object(module,"AI_CALL_LIMIT",None), patch.object(module,"ai_calls",1000):
+            for _ in range(200):
+                self.assertTrue(module.reserve_ai_call())
+            self.assertEqual(module.ai_calls,1200)
+    def test_ai_limit_configuration_preserves_demo_mode(self):
+        self.assertIsNone(module.parse_ai_call_limit(" unlimited "))
+        self.assertEqual(module.parse_ai_call_limit("0"),0)
+        self.assertEqual(module.parse_ai_call_limit("4"),4)
+        self.assertEqual(module.parse_ai_call_limit("500"),500)
+        with patch.object(module,"OPENAI_API_KEY","test-placeholder"), patch.object(module,"AI_CALL_LIMIT",0), patch.object(module,"ai_calls",0):
+            self.assertFalse(module.reserve_ai_call())
     def test_personalized_fallback(self):
         bank = module.demo_plan("fr", {"all_exposed_categories":["bank_account"]})
         no_bank = module.demo_plan("fr", {"all_exposed_categories":["email"]})
