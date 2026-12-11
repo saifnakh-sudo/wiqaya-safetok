@@ -7,6 +7,7 @@ function safeLink(value) {
 }
 const STATIC_AR = {"Accueil":"الرئيسية","Scanner":"الفحص","Protection":"الحماية","Simulateur":"المحاكي","Prototype de cybersécurité — Démonstration":"نموذج للأمن السيبراني — عرض تجريبي","Bouclier d'Identite Post-Fuite":"درع حماية الهوية بعد التسريب","Alimente par l'Intelligence Artificielle":"مدعوم بالذكاء الاصطناعي","Inspiré des risques de fuite de données au Maroc, WIQAYA illustre comment comprendre une exposition simulée et mieux se protéger.":"وقاية نموذج مستوحى من مخاطر تسريب البيانات في المغرب لفهم التعرض الافتراضي وحماية الهوية.","Enregistrements":"سجلات اصطناعية","Cas critiques":"حالات حرجة","Sources simulées":"مصادر افتراضية","Verifier mon exposition":"فحص التعرض الافتراضي","CNSS Breach":"تسريب CNSS افتراضي","OFPPT Breach":"تسريب OFPPT افتراضي","Cas simulé":"حالة افتراضية","Comment ca marche":"كيف يعمل","Trois modules de protection":"ثلاث وحدات للحماية","Scanner d'Exposition":"فحص التعرض","Testez un identifiant fictif dans une base de démonstration. Score de risque instantane avec detail des donnees exposees.":"اختبر معرفاً افتراضياً للحصول على مؤشر المخاطر وأنواع البيانات المعرضة.","Plan de Protection IA":"خطة الحماية بالذكاء الاصطناعي","Plan d’action personnalisé (IA ou démonstration), aligne sur les lois marocaines 09-08 et 05-20.":"خطة توعوية شخصية بالذكاء الاصطناعي أو في الوضع التجريبي تستند إلى الإطار القانوني المغربي.","Simulateur de Phishing":"محاكي التصيد","Exercices interactifs avec scenarios d'arnaque realistes ciblant vos donnees exposees.":"تمارين توعوية تفاعلية حول مخاطر التصيد.","Cadre juridique":"الإطار القانوني","Loi 09-08 -- Loi 05-20 -- CNDP -- DGSSI":"القانون 09-08 والقانون 05-20 وCNDP وDGSSI","Alimente par l'IA":"مدعوم بالذكاء الاصطناعي","GPT-4o si configuré ; mode démo sinon":"GPT-4o عند الإعداد، وإلا فالوضع التجريبي","100% synthetique":"بيانات اصطناعية بالكامل","Aucune donnee reelle utilisee":"لا تستخدم بيانات شخصية حقيقية","Verifiez votre exposition":"افحص التعرض الافتراضي","Démonstration uniquement : ne saisissez aucune donnée réelle. Utilisez un identifiant DEMO ou une adresse example.invalid.":"عرض تجريبي فقط: لا تدخل بيانات حقيقية. استخدم معرف DEMO أو بريداً من example.invalid.","Numero CIN":"معرف افتراضي","Adresse Email":"بريد افتراضي","Analyser":"تحليل","Charger un CIN de demo":"تحميل معرف تجريبي","Données synthétiques uniquement":"بيانات اصطناعية فقط","Votre plan personnalise":"خطتك الشخصية","L'IA genere un plan d'action adapte a votre profil, base sur le cadre juridique marocain.":"خطة توعوية تتكيف مع ملف المخاطر الافتراضي، مع مراعاة الإطار المغربي.","Aucun profil de risque":"لا يوجد ملف مخاطر","Effectuez d'abord un scan pour obtenir votre profil de risque.":"أجرِ فحصاً أولاً للحصول على ملف المخاطر.","Aller au Scanner":"الانتقال إلى الفحص","Detectez les arnaques":"تعرف على الاحتيال","Scenarios de phishing realistes bases sur vos donnees exposees. Testez vos reflexes!":"اختبر مهاراتك من خلال سيناريوهات توعوية افتراضية."};
 Object.assign(STATIC_AR, {"Académie":"الأكاديمية","Académie WIQAYA":"أكاديمية وقاية","Apprendre. Prévenir.":"تعلم. الوقاية.","Se protéger. Se rétablir.":"الحماية. التعافي.","Une plateforme citoyenne pour apprendre les bons réflexes, comprendre une exposition simulée et agir en toute confiance.":"منصة لتعلم السلوك الآمن وفهم التعرض الافتراضي والتصرف بثقة.","Un parcours de cybersécurité":"مسار الأمن السيبراني","Apprenez les bons réflexes avec des histoires interactives, des défis et des badges.":"تعلم السلوك الآمن عبر قصص وتحديات وشارات تفاعلية."});
+Object.assign(STATIC_AR, {"Académie WIQAYA":"أكاديمية وقاية","Des vidéos, des quiz et des conseils pour apprendre les bons réflexes dans votre parcours WIQAYA.":"فيديوهات واختبارات ونصائح لتعلم السلوك الآمن ضمن مسار وقاية."});
 const translatedNodes = new WeakMap();
 function localizeStatic() {
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -107,6 +108,7 @@ function t(key) {
 }
 
 function showScreen(screen) {
+    if (screen !== "academy") document.querySelectorAll("#academyRoot video").forEach(video => video.pause());
     currentScreen = screen;
     document.querySelectorAll(".screen").forEach(function(s) { s.classList.remove("active"); });
     var target = document.getElementById("screen-" + screen);
@@ -291,7 +293,7 @@ function renderScanResults(data, container) {
         '<button class="btn-secondary" data-action="screen" data-target="phishing">' +
         '<i class="ti ti-fish-hook"></i> ' + t("runSimulator") + '</button></div>';
 
-    html += '<button class="btn-secondary" data-action="screen" data-target="academy">' + (currentLanguage === "ar" ? "دروس موصى بها" : "Mes leçons recommandées") + '</button>';
+    html += '<button class="btn-secondary" data-action="screen" data-target="academy">' + (currentLanguage === "ar" ? "تعلم مع وقاية" : "Apprendre avec WIQAYA") + '</button>';
     container.innerHTML = html;
 }
 
@@ -329,7 +331,7 @@ async function generateProtectionPlan() {
         }
         if (token !== lastScanResult?.profile_token || language !== currentLanguage) return;
         renderProtectionPlan(data.plan, container);
-        showMode(container, data.mode);
+        showMode(container, data.mode, data.mode_reason);
     } catch (err) {
         if (token !== lastScanResult?.profile_token || language !== currentLanguage) return;
         container.innerHTML = renderError(err.message);
@@ -405,7 +407,7 @@ async function generatePhishingScenarios() {
         }
         if (token !== lastScanResult?.profile_token || language !== currentLanguage) return;
         renderPhishingScenarios(data.scenarios, container);
-        showMode(container, data.mode);
+        showMode(container, data.mode, data.mode_reason);
     } catch (err) {
         if (token !== lastScanResult?.profile_token || language !== currentLanguage) return;
         container.innerHTML = renderError(err.message);
@@ -536,10 +538,35 @@ function capitalize(str) {
     return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
 }
 
-function showMode(container, mode) {
+const AI_MODE_REASONS = {
+    missing_key: ["Aucune clé API n’était configurée au démarrage. Configurez-la dans ce terminal, puis redémarrez WIQAYA.", "لم يكن مفتاح API مضبوطاً عند التشغيل. اضبطه في هذه الطرفية ثم أعد تشغيل وقاية."],
+    disabled: ["L’IA est désactivée : WIQAYA_AI_CALL_LIMIT vaut 0. Définissez une limite positive avant de redémarrer.", "الذكاء الاصطناعي معطل لأن WIQAYA_AI_CALL_LIMIT يساوي 0. اضبط حداً موجباً قبل إعادة التشغيل."],
+    call_limit: ["Le nombre maximal de tentatives IA de cette session est atteint, y compris les tentatives échouées. Vérifiez la configuration avant de redémarrer.", "بلغت هذه الجلسة حد محاولات الذكاء الاصطناعي بما فيها المحاولات الفاشلة. تحقق من الإعدادات قبل إعادة التشغيل."],
+    sdk_missing: ["Le module OpenAI manque dans le Python utilisé par le serveur. Arrêtez le serveur puis lancez RUN_WIQAYA.cmd depuis le dossier du projet.", "مكتبة OpenAI غير مثبتة في بيئة Python المستخدمة. أوقف الخادم ثم شغل RUN_WIQAYA.cmd من مجلد المشروع."],
+    authentication: ["OpenAI a refusé l’authentification. Vérifiez votre clé API et redémarrez le serveur après correction.", "رفضت OpenAI المصادقة. تحقق من مفتاح API وأعد تشغيل الخادم بعد التصحيح."],
+    quota: ["OpenAI signale un crédit épuisé ou une limite de dépenses atteinte. Vérifiez la facturation et les limites du projet avant de réessayer.", "أبلغت OpenAI عن نفاد الرصيد أو بلوغ حد الإنفاق. تحقق من الفوترة وحدود المشروع قبل المحاولة مجدداً."],
+    rate_limit: ["OpenAI limite temporairement les requêtes. Attendez avant de réessayer.", "تحد OpenAI من الطلبات مؤقتاً. انتظر قبل إعادة المحاولة."],
+    access_denied: ["OpenAI refuse l’accès avec cette configuration. Vérifiez les autorisations et restrictions de votre projet.", "ترفض OpenAI الوصول بهذا الإعداد. تحقق من صلاحيات المشروع وقيوده."],
+    model_unavailable: ["Le modèle demandé n’est pas accessible à votre projet OpenAI. Vérifiez son accès dans les paramètres du projet.", "النموذج المطلوب غير متاح لمشروع OpenAI. تحقق من إتاحته في إعدادات المشروع."],
+    invalid_request: ["OpenAI a refusé les paramètres de la requête. La configuration du modèle doit être vérifiée.", "رفضت OpenAI إعدادات الطلب. يجب التحقق من إعداد النموذج."],
+    connection: ["Connexion à OpenAI impossible. Vérifiez la connexion réseau, le proxy ou le pare-feu.", "تعذر الاتصال بـ OpenAI. تحقق من الشبكة أو الوكيل أو جدار الحماية."],
+    timeout: ["OpenAI n’a pas répondu à temps. Réessayez plus tard.", "لم تستجب OpenAI في الوقت المحدد. حاول لاحقاً."],
+    invalid_response: ["La réponse IA n’a pas passé la validation. Le contenu de démonstration reste disponible.", "لم تجتز استجابة الذكاء الاصطناعي التحقق. يبقى المحتوى التجريبي متاحاً."],
+    provider_unavailable: ["OpenAI est temporairement indisponible. Réessayez plus tard.", "خدمة OpenAI غير متاحة مؤقتاً. حاول لاحقاً."],
+    provider_error: ["Une erreur empêche l’activation de l’IA. Vérifiez l’environnement Python et la configuration du service.", "يمنع خطأ تشغيل الذكاء الاصطناعي. تحقق من بيئة Python وإعدادات الخدمة."]
+};
+
+function showMode(container, mode, reason) {
     var note = document.createElement("p");
-    note.className = "scan-note";
+    note.className = "scan-note ai-status " + (mode === "ai" ? "ai-active" : "ai-demo");
+    note.setAttribute("role", "status");
     note.textContent = mode === "ai" ? (currentLanguage === "ar" ? "محتوى مولد بالذكاء الاصطناعي" : "Contenu généré par IA") : (currentLanguage === "ar" ? "وضع تجريبي بدون الذكاء الاصطناعي" : "Mode démonstration — contenu prédéfini, sans IA");
+    if (mode !== "ai" && Object.prototype.hasOwnProperty.call(AI_MODE_REASONS, reason)) {
+        note.dataset.reason = reason;
+        const detail = document.createElement("span");
+        detail.textContent = AI_MODE_REASONS[reason][currentLanguage === "ar" ? 1 : 0];
+        note.append(detail);
+    }
     container.prepend(note);
 }
 

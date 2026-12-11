@@ -13,11 +13,13 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements.txt
       - run: python -m unittest -v
-      - run: node --check app.js && node --check academy.js
+      - run: node --check app.js && node --check academy.js && node --check wiqaya-academy.js
       - run: pip install pip-audit playwright && pip-audit -r requirements.txt
       - run: python -m playwright install --with-deps chromium
       - run: python browser_smoke.py
+      - run: python ai_status_smoke.py
       - run: python academy_smoke.py
+      - run: python wiqaya_smoke.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

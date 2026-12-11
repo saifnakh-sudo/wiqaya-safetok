@@ -13,11 +13,15 @@ from collections import defaultdict, deque
 from threading import Lock
 from contextlib import closing
 from itsdangerous import URLSafeTimedSerializer, BadSignature
-from flask import Flask, request, jsonify, send_from_directory
+from flask import Flask, request, jsonify, send_from_directory, abort
+from pathlib import Path
 
 app = Flask(__name__)
 app.config.update(SECRET_KEY=os.environ.get("WIQAYA_SECRET_KEY") or os.urandom(32), MAX_CONTENT_LENGTH=16384)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+WIQAYA_CONTENT = json.loads((Path(BASE_DIR) / "wiqaya-content.json").read_text(encoding="utf-8"))
+WIQAYA_FILES = {video["filename"] for video in WIQAYA_CONTENT["videos"]}
+app.config["WIQAYA_MEDIA_DIR"] = os.environ.get("WIQAYA_MEDIA_DIR", os.path.join(BASE_DIR, "private_media", "safetok"))
 limits = defaultdict(deque)
 limit_lock = Lock()
 
@@ -49,7 +53,7 @@ def security_headers(response):
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "no-referrer"
     response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
-    response.headers["Content-Security-Policy"] = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+    response.headers["Content-Security-Policy"] = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
     if request.path.startswith("/api/"):
         response.headers["Cache-Control"] = "no-store"
     return response
@@ -80,16 +84,21 @@ def trusted_profile(data):
 
 DB_PATH = os.path.join(os.path.dirname(__file__), "wiqaya.db")
 
-OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "")
-# Global per-process cap protects a local demonstration from repeated paid requests.
-AI_CALL_LIMIT = max(0, min(100, int(os.environ.get("WIQAYA_AI_CALL_LIMIT", "20"))))
+OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "").strip()
+def parse_ai_call_limit(value):
+    """An explicit zero disables AI; unlimited removes the total application cap."""
+    value = value.strip().lower()
+    return None if value == "unlimited" else max(0, int(value))
+
+
+AI_CALL_LIMIT = parse_ai_call_limit(os.environ.get("WIQAYA_AI_CALL_LIMIT", "unlimited"))
 ai_calls = 0
 ai_lock = Lock()
 
 def reserve_ai_call():
     global ai_calls
     with ai_lock:
-        if not OPENAI_API_KEY or ai_calls >= AI_CALL_LIMIT:
+        if not OPENAI_API_KEY or (AI_CALL_LIMIT is not None and ai_calls >= AI_CALL_LIMIT):
             return False
         ai_calls += 1
         return True
@@ -97,6 +106,43 @@ def reserve_ai_call():
 def get_openai_client():
     from openai import OpenAI
     return OpenAI(api_key=OPENAI_API_KEY, timeout=20.0, max_retries=0)
+
+
+def ai_blocked_reason():
+    if not OPENAI_API_KEY:
+        return "missing_key"
+    if AI_CALL_LIMIT == 0:
+        return "disabled"
+    return "call_limit"
+
+
+def ai_failure_reason(error):
+    """Return only fixed codes; provider error text may contain credentials."""
+    if isinstance(error, ModuleNotFoundError) and error.name == "openai":
+        return "sdk_missing"
+    if type(error).__name__ == "APITimeoutError" or isinstance(error, TimeoutError):
+        return "timeout"
+    if type(error).__name__ == "APIConnectionError":
+        return "connection"
+    status = getattr(error, "status_code", None)
+    if status == 401:
+        return "authentication"
+    if status == 403:
+        return "access_denied"
+    if status == 404:
+        return "model_unavailable"
+    if status == 429:
+        code = getattr(error, "code", None)
+        if code in ("insufficient_quota", "credit_balance_exhausted", "organization_usage_limit_exceeded", "organization_spend_limit_exceeded", "project_spend_limit_exceeded", "api_key_spend_limit_exceeded"):
+            return "quota"
+        return "rate_limit"
+    if status == 400:
+        return "invalid_request"
+    if isinstance(status, int) and status >= 500:
+        return "provider_unavailable"
+    if isinstance(error, (ValueError, TypeError, IndexError)):
+        return "invalid_response"
+    return "provider_error"
 
 
 def get_db():
@@ -244,6 +290,38 @@ def javascript():
 def academy_script():
     return send_from_directory(BASE_DIR, "academy.js")
 
+
+@app.get("/static/js/wiqaya-academy.js")
+def wiqaya_script():
+    return send_from_directory(BASE_DIR, "wiqaya-academy.js")
+
+
+@app.get("/static/css/wiqaya-academy.css")
+def wiqaya_style():
+    return send_from_directory(BASE_DIR, "wiqaya-academy.css")
+
+
+@app.get("/static/data/wiqaya-content.json")
+def wiqaya_content():
+    return jsonify(WIQAYA_CONTENT)
+
+
+@app.get("/api/wiqaya/media")
+def wiqaya_media_status():
+    folder = Path(app.config["WIQAYA_MEDIA_DIR"])
+    return jsonify(videos={name: (folder / name).is_file() and not (folder / name).is_symlink() for name in sorted(WIQAYA_FILES)})
+
+
+@app.get("/media/wiqaya/<filename>")
+def wiqaya_media(filename):
+    # No general file-serving endpoint: only the eleven inventoried MP4 files.
+    file = Path(app.config["WIQAYA_MEDIA_DIR"]) / filename
+    if filename not in WIQAYA_FILES or file.is_symlink() or not file.is_file():
+        abort(404)
+    response = send_from_directory(app.config["WIQAYA_MEDIA_DIR"], filename, conditional=True, mimetype="video/mp4")
+    response.headers["Cache-Control"] = "private, max-age=3600"
+    return response
+
 @app.route("/api/scan", methods=["POST"])
 def scan_breach():
     data = read_payload()
@@ -334,7 +412,7 @@ def generate_protection_plan():
 Genere un plan de protection personnalise pour ce citoyen."""
 
     if not reserve_ai_call():
-        return jsonify(success=True, plan=demo_plan(language, risk_profile), mode="demo")
+        return jsonify(success=True, plan=demo_plan(language, risk_profile), mode="demo", mode_reason=ai_blocked_reason())
     try:
         client = get_openai_client()
         response = client.chat.completions.create(
@@ -356,8 +434,8 @@ Genere un plan de protection personnalise pour ce citoyen."""
         plan["resources"] = demo_plan(language)["resources"]
         return jsonify({"success": True, "plan": plan, "mode": "ai"})
 
-    except Exception:
-        return jsonify(success=True, plan=demo_plan(language, risk_profile), mode="demo")
+    except Exception as error:
+        return jsonify(success=True, plan=demo_plan(language, risk_profile), mode="demo", mode_reason=ai_failure_reason(error))
 
 
 @app.route("/api/phishing-simulator", methods=["POST"])
@@ -390,7 +468,7 @@ def generate_phishing_scenarios():
 Genere trois exemples fictifs de sensibilisation, dont au moins un légitime et un suspect, sans liens actifs, coordonnées, données personnelles, demandes détaillées de secrets ni instructions de fraude."""
 
     if not reserve_ai_call():
-        return jsonify(success=True, scenarios=demo_scenarios(language), mode="demo")
+        return jsonify(success=True, scenarios=demo_scenarios(language), mode="demo", mode_reason=ai_blocked_reason())
     try:
         client = get_openai_client()
         response = client.chat.completions.create(
@@ -412,8 +490,8 @@ Genere trois exemples fictifs de sensibilisation, dont au moins un légitime et 
             raise ValueError("Invalid quiz structure")
         return jsonify({"success": True, "scenarios": scenarios, "mode": "ai"})
 
-    except Exception:
-        return jsonify(success=True, scenarios=demo_scenarios(language), mode="demo")
+    except Exception as error:
+        return jsonify(success=True, scenarios=demo_scenarios(language), mode="demo", mode_reason=ai_failure_reason(error))
 
 
 @app.route("/api/stats", methods=["GET"])
@@ -450,6 +528,7 @@ if __name__ == "__main__":
         print()
 
     print("WIQAYA -- Starting server...")
-    print("   http://localhost:5000")
+    print("   http://127.0.0.1:" + os.environ.get("WIQAYA_PORT", "5000"))
+    print("   AI total request allowance: " + ("unlimited" if AI_CALL_LIMIT is None else str(AI_CALL_LIMIT)))
     print()
-    app.run(debug=False, host="127.0.0.1", port=5000)
+    app.run(debug=False, host="127.0.0.1", port=int(os.environ.get("WIQAYA_PORT", "5000")))

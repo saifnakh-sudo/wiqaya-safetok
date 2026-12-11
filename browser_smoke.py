@@ -6,32 +6,22 @@ import sys
 import time
 import urllib.request
 from playwright.sync_api import sync_playwright, expect
+from smoke_support import start_server
 
 def main():
     Path("browser-evidence").mkdir(exist_ok=True)
-    subprocess.run([sys.executable, "seed_database.py"], check=True)
-    env = dict(os.environ)
-    env.pop("OPENAI_API_KEY", None)
-    server = subprocess.Popen([sys.executable, "app.py"], env=env)
+    subprocess.run([sys.executable, "seed_database.py"], check=True) if not Path("wiqaya.db").exists() else None
+    server, base_url = start_server()
     try:
-        for _ in range(50):
-            try:
-                with urllib.request.urlopen("http://127.0.0.1:5000/", timeout=1) as response:
-                    if response.status == 200:
-                        break
-            except OSError:
-                time.sleep(.2)
-        else:
-            raise RuntimeError("Local server did not start")
         with sync_playwright() as playwright:
-            browser = playwright.chromium.launch()
+            browser = playwright.chromium.launch(executable_path=os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH"))
             for width, height in [(1440,900),(390,844)]:
                 context = browser.new_context(viewport={"width":width,"height":height}, accept_downloads=True)
-                context.route("**/*", lambda route: route.continue_() if route.request.url.startswith("http://127.0.0.1:5000/") else route.abort())
+                context.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base_url) else route.abort())
                 page = context.new_page()
                 errors = []
                 page.on("pageerror", lambda err: errors.append(str(err)))
-                page.goto("http://127.0.0.1:5000/")
+                page.goto(base_url)
                 page.screenshot(path=f"browser-evidence/{width}-landing.png", full_page=True, animations="disabled")
                 page.locator(".btn-hero").click()
                 page.locator("#scanInput").fill("DEMO000001")
@@ -49,6 +39,7 @@ def main():
                 page.locator('[data-action="language"][data-target="fr"]').click()
                 page.locator(".scan-actions [data-target=plan]").click()
                 expect(page.locator(".plan-step").first).to_be_visible()
+                expect(page.locator('.ai-status[data-reason="missing_key"]')).to_contain_text("Aucune clé API")
                 page.screenshot(path=f"browser-evidence/{width}-plan.png", full_page=True, animations="disabled")
                 page.evaluate("showScreen('phishing')")
                 expect(page.locator(".scenario").first).to_be_visible()

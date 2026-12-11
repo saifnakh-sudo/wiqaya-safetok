@@ -1,0 +1,979 @@
+{
+  "source": {
+    "archive_sha256": "5004de7e60ab6ba7149c0423537cdb5692ec87d468a7fddcade2f327b06e4e4b",
+    "html": {
+      "SafeTok1.html": "d5e281f07824428e2b484eb3f4dac008511193f1fde8a0a3d2b4471213d020b1",
+      "SafeToklight.html": "2b896f324e59859653fccfd9e8a85bf60833decdffad23a129aed064c2900fad"
+    },
+    "missing": [
+      "short12.mp4"
+    ],
+    "media_publication": "not_authorized"
+  },
+  "groups": [
+    {
+      "id": "password-security-section",
+      "title": {
+        "en": "Password Security",
+        "fr": "Mots de passe",
+        "ar": "كلمات المرور"
+      },
+      "questions": [
+        {
+          "id": "quiz1",
+          "question": {
+            "en": "Q1: What's the most secure type of password?",
+            "fr": "Quel type de mot de passe est le plus sûr ?",
+            "ar": "ما نوع كلمة المرور الأكثر أماناً؟"
+          },
+          "options": [
+            {
+              "en": "Random & long",
+              "fr": "Aléatoire et long",
+              "ar": "عشوائية وطويلة"
+            },
+            {
+              "en": "123456",
+              "fr": "123456",
+              "ar": "123456"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "fr": "Utilisez une phrase de passe longue et unique par compte. Les exemples affichés sont publics : ne les réutilisez pas.",
+            "ar": "استعمل عبارة مرور طويلة وفريدة لكل حساب. الأمثلة المعروضة علنية فلا تستعملها.",
+            "en": "Answer: Random & long. Use a long, unique password for each account; never reuse the public examples."
+          }
+        },
+        {
+          "id": "password-storage",
+          "question": {
+            "en": "Q2: Which of these is the safest way to store passwords?",
+            "fr": "Quel moyen aide à conserver ses mots de passe en sécurité ?",
+            "ar": "ما الوسيلة التي تساعد على حفظ كلمات المرور بأمان؟"
+          },
+          "options": [
+            {
+              "en": "Write it on paper",
+              "fr": "Les écrire sur papier",
+              "ar": "كتابتها على ورقة"
+            },
+            {
+              "en": "Password manager",
+              "fr": "Un gestionnaire de mots de passe",
+              "ar": "مدير كلمات المرور"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "fr": "Utilisez une phrase de passe longue et unique par compte. Les exemples affichés sont publics : ne les réutilisez pas.",
+            "ar": "استعمل عبارة مرور طويلة وفريدة لكل حساب. الأمثلة المعروضة علنية فلا تستعملها.",
+            "en": "Answer: Password manager. Use a long, unique password for each account; never reuse the public examples."
+          }
+        },
+        {
+          "id": "strong-passwords",
+          "question": {
+            "en": "Q3: A password like \"qwerty123\" is a strong password.",
+            "fr": "Un mot de passe comme « qwerty123 » est robuste.",
+            "ar": "كلمة مرور مثل qwerty123 قوية."
+          },
+          "options": [
+            {
+              "en": "Correct",
+              "fr": "Vrai",
+              "ar": "صحيح"
+            },
+            {
+              "en": "Incorrect",
+              "fr": "Faux",
+              "ar": "خطأ"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "fr": "Utilisez une phrase de passe longue et unique par compte. Les exemples affichés sont publics : ne les réutilisez pas.",
+            "ar": "استعمل عبارة مرور طويلة وفريدة لكل حساب. الأمثلة المعروضة علنية فلا تستعملها.",
+            "en": "Answer: Incorrect. Use a long, unique password for each account; never reuse the public examples."
+          }
+        },
+        {
+          "id": "password-management",
+          "question": {
+            "en": "Q4: It's safe to use the same password for multiple accounts if it's complex.",
+            "fr": "Un mot de passe complexe peut être réutilisé sur plusieurs comptes sans risque.",
+            "ar": "يمكن استعمال كلمة معقدة في عدة حسابات دون خطر."
+          },
+          "options": [
+            {
+              "en": "Correct",
+              "fr": "Vrai",
+              "ar": "صحيح"
+            },
+            {
+              "en": "Incorrect",
+              "fr": "Faux",
+              "ar": "خطأ"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "fr": "Utilisez une phrase de passe longue et unique par compte. Les exemples affichés sont publics : ne les réutilisez pas.",
+            "ar": "استعمل عبارة مرور طويلة وفريدة لكل حساب. الأمثلة المعروضة علنية فلا تستعملها.",
+            "en": "Answer: Incorrect. Use a long, unique password for each account; never reuse the public examples."
+          }
+        }
+      ]
+    },
+    {
+      "id": "phishing-section",
+      "title": {
+        "en": "Phishing",
+        "fr": "Détecter le phishing",
+        "ar": "كشف التصيد"
+      },
+      "questions": [
+        {
+          "id": "phishing",
+          "question": {
+            "en": "Q5: What is phishing?",
+            "fr": "Qu'est-ce que le phishing ?",
+            "ar": "ما هو التصيد؟"
+          },
+          "options": [
+            {
+              "en": "Attempt to steal information via fake emails",
+              "fr": "Voler des informations avec de faux messages",
+              "ar": "سرقة معلومات بواسطة رسائل مزيفة"
+            },
+            {
+              "en": "A type of online shopping",
+              "fr": "Une forme d'achat en ligne",
+              "ar": "نوع من التسوق عبر الإنترنت"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "fr": "Une adresse affichée peut être usurpée. Vérifiez par un canal officiel ouvert indépendamment du message.",
+            "ar": "يمكن تزوير عنوان المرسل. تحقق عبر قناة رسمية فتحتها مستقلاً عن الرسالة.",
+            "en": "Answer: Attempt to steal information via fake emails. Sender details can be spoofed. Verify independently using the official service."
+          }
+        },
+        {
+          "id": "phishing-links",
+          "question": {
+            "en": "Q6: Clicking on a suspicious link in an email could infect your device with malware.",
+            "fr": "Éviter les liens suspects dans les messages aide à se protéger du phishing.",
+            "ar": "تجنب الروابط المشبوهة في الرسائل يساعد على الحماية من التصيد."
+          },
+          "options": [
+            {
+              "en": "Correct",
+              "fr": "Vrai",
+              "ar": "صحيح"
+            },
+            {
+              "en": "Incorrect",
+              "fr": "Faux",
+              "ar": "خطأ"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "fr": "Une adresse affichée peut être usurpée. Vérifiez par un canal officiel ouvert indépendamment du message.",
+            "ar": "يمكن تزوير عنوان المرسل. تحقق عبر قناة رسمية فتحتها مستقلاً عن الرسالة.",
+            "en": "Answer: Correct. Sender details can be spoofed. Verify independently using the official service."
+          }
+        },
+        {
+          "id": "suspicious-emails",
+          "question": {
+            "en": "Q7: You should always verify the sender's email address if you're unsure about an email's legitimacy.",
+            "fr": "Face à un doute, faut-il vérifier l'adresse de l'expéditeur ?",
+            "ar": "هل يجب فحص عنوان المرسل عند الشك؟"
+          },
+          "options": [
+            {
+              "en": "Correct",
+              "fr": "Oui",
+              "ar": "نعم"
+            },
+            {
+              "en": "Incorrect",
+              "fr": "Non",
+              "ar": "لا"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "fr": "Une adresse affichée peut être usurpée. Vérifiez par un canal officiel ouvert indépendamment du message.",
+            "ar": "يمكن تزوير عنوان المرسل. تحقق عبر قناة رسمية فتحتها مستقلاً عن الرسالة.",
+            "en": "Answer: Correct. Sender details can be spoofed. Verify independently using the official service."
+          }
+        }
+      ]
+    },
+    {
+      "id": "wifi-security-section",
+      "title": {
+        "en": "Wi-Fi Security",
+        "fr": "Sécuriser le Wi-Fi",
+        "ar": "تأمين الواي فاي"
+      },
+      "questions": [
+        {
+          "id": "wifi",
+          "question": {
+            "en": "Q8: Which of these is a secure WiFi password?",
+            "fr": "Lequel de ces mots de passe Wi-Fi est le moins prévisible ?",
+            "ar": "أي كلمتي مرور الواي فاي أقل قابلية للتوقع؟"
+          },
+          "options": [
+            {
+              "en": "password123",
+              "fr": "password123",
+              "ar": "password123"
+            },
+            {
+              "en": "#1SecureWiFiPassword!",
+              "fr": "#1SecureWiFiPassword!",
+              "ar": "#1SecureWiFiPassword!"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "fr": "Choisissez WPA3 ou WPA2-AES selon votre matériel, une clé unique et des mises à jour du routeur. Ne réutilisez aucun exemple affiché.",
+            "ar": "اختر WPA3 أو WPA2-AES حسب الجهاز وكلمة فريدة وحدث الموجه. لا تستعمل الأمثلة المعروضة.",
+            "en": "Answer: #1SecureWiFiPassword!. Use WPA3 or WPA2-AES, a unique key and updated router software. Do not reuse the public example."
+          }
+        },
+        {
+          "id": "wifi-change",
+          "question": {
+            "en": "Q9: Should you change your WiFi password regularly?",
+            "fr": "Faut-il changer le mot de passe administrateur par défaut du routeur ?",
+            "ar": "هل يجب تغيير كلمة الإدارة الافتراضية للموجه؟"
+          },
+          "options": [
+            {
+              "en": "Yes",
+              "fr": "Oui",
+              "ar": "نعم"
+            },
+            {
+              "en": "No",
+              "fr": "Non",
+              "ar": "لا"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "fr": "Choisissez WPA3 ou WPA2-AES selon votre matériel, une clé unique et des mises à jour du routeur. Ne réutilisez aucun exemple affiché.",
+            "ar": "اختر WPA3 أو WPA2-AES حسب الجهاز وكلمة فريدة وحدث الموجه. لا تستعمل الأمثلة المعروضة.",
+            "en": "Answer: Yes. Use WPA3 or WPA2-AES, a unique key and updated router software. Do not reuse the public example."
+          }
+        },
+        {
+          "id": "strong-wifi-security",
+          "question": {
+            "en": "Q10: You should always use WPA3 encryption for securing your Wi-Fi network.",
+            "fr": "WPA3 est préférable à WEP pour sécuriser un réseau sans fil.",
+            "ar": "يفضل WPA3 على WEP لتأمين شبكة لاسلكية."
+          },
+          "options": [
+            {
+              "en": "Correct",
+              "fr": "Vrai",
+              "ar": "صحيح"
+            },
+            {
+              "en": "Incorrect",
+              "fr": "Faux",
+              "ar": "خطأ"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "fr": "Choisissez WPA3 ou WPA2-AES selon votre matériel, une clé unique et des mises à jour du routeur. Ne réutilisez aucun exemple affiché.",
+            "ar": "اختر WPA3 أو WPA2-AES حسب الجهاز وكلمة فريدة وحدث الموجه. لا تستعمل الأمثلة المعروضة.",
+            "en": "Answer: Correct. Use WPA3 or WPA2-AES, a unique key and updated router software. Do not reuse the public example."
+          }
+        }
+      ]
+    },
+    {
+      "id": "internet-safety-section",
+      "title": {
+        "en": "Staying Safe on the Internet",
+        "fr": "Naviguer en sécurité",
+        "ar": "التصفح الآمن"
+      },
+      "questions": [
+        {
+          "id": "safe-browsing",
+          "question": {
+            "en": "Q11: Which protocol indicates a secure website?",
+            "fr": "Quel protocole chiffre la connexion entre le navigateur et le site ?",
+            "ar": "أي بروتوكول يشفر الاتصال بين المتصفح والموقع؟"
+          },
+          "options": [
+            {
+              "en": "HTTPS",
+              "fr": "HTTPS",
+              "ar": "HTTPS"
+            },
+            {
+              "en": "HTTP",
+              "fr": "HTTP",
+              "ar": "HTTP"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "fr": "HTTPS chiffre le transport sans prouver qu'un site est honnête. Sur mobile, vérifiez via un service officiel ouvert séparément, sans suivre le lien reçu.",
+            "ar": "يشفر HTTPS النقل لكنه لا يثبت موثوقية الموقع. على الهاتف تحقق من الخدمة الرسمية بشكل مستقل دون فتح الرابط المرسل.",
+            "en": "Answer: HTTPS. HTTPS encrypts the connection; it does not prove a site is trustworthy. On mobile, open the official service independently."
+          }
+        },
+        {
+          "id": "public-wifi-safety",
+          "question": {
+            "en": "Q12: Is it safe to log into your bank on public Wi-Fi without extra protection?",
+            "fr": "Est-il prudent de se connecter à sa banque sur un Wi-Fi public sans précautions supplémentaires ?",
+            "ar": "هل من الحكمة فتح حساب بنكي عبر واي فاي عام دون احتياطات إضافية؟"
+          },
+          "options": [
+            {
+              "en": "Yes",
+              "fr": "Oui",
+              "ar": "نعم"
+            },
+            {
+              "en": "No",
+              "fr": "Non",
+              "ar": "لا"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "fr": "HTTPS chiffre le transport sans prouver qu'un site est honnête. Sur mobile, vérifiez via un service officiel ouvert séparément, sans suivre le lien reçu.",
+            "ar": "يشفر HTTPS النقل لكنه لا يثبت موثوقية الموقع. على الهاتف تحقق من الخدمة الرسمية بشكل مستقل دون فتح الرابط المرسل.",
+            "en": "Answer: No. HTTPS encrypts the connection; it does not prove a site is trustworthy. On mobile, open the official service independently."
+          }
+        },
+        {
+          "id": "update-software",
+          "question": {
+            "en": "Q13: Keeping your OS and apps up to date helps protect you from:",
+            "fr": "Les mises à jour protègent notamment contre :",
+            "ar": "تحمي التحديثات خصوصاً من:"
+          },
+          "options": [
+            {
+              "en": "Known vulnerabilities",
+              "fr": "Les vulnérabilités connues",
+              "ar": "الثغرات المعروفة"
+            },
+            {
+              "en": "Slower performance",
+              "fr": "Un ralentissement des performances",
+              "ar": "بطء الأداء"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "fr": "HTTPS chiffre le transport sans prouver qu'un site est honnête. Sur mobile, vérifiez via un service officiel ouvert séparément, sans suivre le lien reçu.",
+            "ar": "يشفر HTTPS النقل لكنه لا يثبت موثوقية الموقع. على الهاتف تحقق من الخدمة الرسمية بشكل مستقل دون فتح الرابط المرسل.",
+            "en": "Answer: Known vulnerabilities. HTTPS encrypts the connection; it does not prove a site is trustworthy. On mobile, open the official service independently."
+          }
+        },
+        {
+          "id": "recognize-phishing",
+          "question": {
+            "en": "Q14: How should you verify a suspicious email link?",
+            "fr": "Avant de suivre un lien suspect, quel geste aide à examiner sa destination ?",
+            "ar": "ما الذي يساعد على فحص وجهة رابط مشبوه قبل فتحه؟"
+          },
+          "options": [
+            {
+              "en": "Hover to see real URL",
+              "fr": "Survoler le lien pour voir l'adresse",
+              "ar": "تمرير المؤشر لمعرفة العنوان"
+            },
+            {
+              "en": "Click and check",
+              "fr": "Cliquer pour vérifier",
+              "ar": "النقر للتحقق"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "fr": "HTTPS chiffre le transport sans prouver qu'un site est honnête. Sur mobile, vérifiez via un service officiel ouvert séparément, sans suivre le lien reçu.",
+            "ar": "يشفر HTTPS النقل لكنه لا يثبت موثوقية الموقع. على الهاتف تحقق من الخدمة الرسمية بشكل مستقل دون فتح الرابط المرسل.",
+            "en": "Answer: Hover to see real URL. HTTPS encrypts the connection; it does not prove a site is trustworthy. On mobile, open the official service independently."
+          }
+        },
+        {
+          "id": "privacy-settings",
+          "question": {
+            "en": "Q15: Which action strengthens your social media privacy?",
+            "fr": "Quel réglage réduit la visibilité de vos publications sur les réseaux sociaux ?",
+            "ar": "ما الإعداد الذي يقلل ظهور منشوراتك على الشبكات الاجتماعية؟"
+          },
+          "options": [
+            {
+              "en": "Set profile to private",
+              "fr": "Un profil privé",
+              "ar": "حساب خاص"
+            },
+            {
+              "en": "Share public posts",
+              "fr": "Des publications publiques",
+              "ar": "منشورات عامة"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "fr": "HTTPS chiffre le transport sans prouver qu'un site est honnête. Sur mobile, vérifiez via un service officiel ouvert séparément, sans suivre le lien reçu.",
+            "ar": "يشفر HTTPS النقل لكنه لا يثبت موثوقية الموقع. على الهاتف تحقق من الخدمة الرسمية بشكل مستقل دون فتح الرابط المرسل.",
+            "en": "Answer: Set profile to private. HTTPS encrypts the connection; it does not prove a site is trustworthy. On mobile, open the official service independently."
+          }
+        }
+      ]
+    },
+    {
+      "id": "attack-types-section",
+      "title": {
+        "en": "Types of Cyber Attacks",
+        "fr": "Comprendre les cyberattaques",
+        "ar": "فهم الهجمات الإلكترونية"
+      },
+      "questions": [
+        {
+          "id": "attack-phishing",
+          "question": {
+            "en": "Q16: Phishing attacks primarily aim to:",
+            "fr": "Quel est l'objectif principal du phishing ?",
+            "ar": "ما الهدف الرئيسي للتصيد؟"
+          },
+          "options": [
+            {
+              "en": "Steal credentials via fake emails",
+              "fr": "Voler des identifiants avec de faux messages",
+              "ar": "سرقة بيانات الدخول برسائل مزيفة"
+            },
+            {
+              "en": "Overload servers with requests",
+              "fr": "Saturer un serveur de requêtes",
+              "ar": "إغراق خادم بالطلبات"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "fr": "Reconnaître le type de menace aide à réagir : isoler un appareil suspect, protéger les comptes et demander une aide adaptée.",
+            "ar": "يساعد فهم التهديد على التصرف: عزل الجهاز المشبوه وحماية الحسابات وطلب المساعدة المناسبة.",
+            "en": "Answer: Steal credentials via fake emails. Recognize the threat, isolate suspicious devices and seek appropriate help."
+          }
+        },
+        {
+          "id": "attack-ddos",
+          "question": {
+            "en": "Q17: A Distributed Denial-of-Service attack (DDoS) attempts to:",
+            "fr": "Une attaque DDoS cherche à :",
+            "ar": "يسعى هجوم DDoS إلى:"
+          },
+          "options": [
+            {
+              "en": "Flood a target with traffic",
+              "fr": "Saturer une cible avec du trafic",
+              "ar": "إغراق هدف بحركة البيانات"
+            },
+            {
+              "en": "Hijack user credentials",
+              "fr": "Détourner des identifiants",
+              "ar": "سرقة بيانات الدخول"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "fr": "Reconnaître le type de menace aide à réagir : isoler un appareil suspect, protéger les comptes et demander une aide adaptée.",
+            "ar": "يساعد فهم التهديد على التصرف: عزل الجهاز المشبوه وحماية الحسابات وطلب المساعدة المناسبة.",
+            "en": "Answer: Flood a target with traffic. Recognize the threat, isolate suspicious devices and seek appropriate help."
+          }
+        },
+        {
+          "id": "attack-malware",
+          "question": {
+            "en": "Q18: Malware is best defined as:",
+            "fr": "Qu'est-ce qu'un logiciel malveillant ?",
+            "ar": "ما هو البرنامج الخبيث؟"
+          },
+          "options": [
+            {
+              "en": "A secure encryption tool",
+              "fr": "Un outil de chiffrement sûr",
+              "ar": "أداة تشفير آمنة"
+            },
+            {
+              "en": "Malicious software for harm or theft",
+              "fr": "Un programme qui nuit ou vole des données",
+              "ar": "برنامج يضر أو يسرق البيانات"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "fr": "Reconnaître le type de menace aide à réagir : isoler un appareil suspect, protéger les comptes et demander une aide adaptée.",
+            "ar": "يساعد فهم التهديد على التصرف: عزل الجهاز المشبوه وحماية الحسابات وطلب المساعدة المناسبة.",
+            "en": "Answer: Malicious software for harm or theft. Recognize the threat, isolate suspicious devices and seek appropriate help."
+          }
+        },
+        {
+          "id": "attack-mitm",
+          "question": {
+            "en": "Q19: A Man-in-the-Middle attack intercepts data between:",
+            "fr": "Une attaque d'interception s'interpose entre :",
+            "ar": "يعترض هجوم الوسيط البيانات بين:"
+          },
+          "options": [
+            {
+              "en": "Two communicating parties",
+              "fr": "Deux parties qui communiquent",
+              "ar": "طرفين يتواصلان"
+            },
+            {
+              "en": "A user and a printer",
+              "fr": "Un utilisateur et une imprimante uniquement",
+              "ar": "مستخدم وطابعة فقط"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "fr": "Reconnaître le type de menace aide à réagir : isoler un appareil suspect, protéger les comptes et demander une aide adaptée.",
+            "ar": "يساعد فهم التهديد على التصرف: عزل الجهاز المشبوه وحماية الحسابات وطلب المساعدة المناسبة.",
+            "en": "Answer: Two communicating parties. Recognize the threat, isolate suspicious devices and seek appropriate help."
+          }
+        },
+        {
+          "id": "attack-ransomware",
+          "question": {
+            "en": "Q20: Ransomware typically:",
+            "fr": "Que fait généralement un rançongiciel ?",
+            "ar": "ماذا يفعل برنامج الفدية عادة؟"
+          },
+          "options": [
+            {
+              "en": "Encrypts files and demands payment",
+              "fr": "Chiffrer des fichiers puis demander une rançon",
+              "ar": "يشفر الملفات ثم يطلب فدية"
+            },
+            {
+              "en": "Prevents pop-ups on websites",
+              "fr": "Bloquer les fenêtres publicitaires",
+              "ar": "يمنع النوافذ الإعلانية"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "fr": "Reconnaître le type de menace aide à réagir : isoler un appareil suspect, protéger les comptes et demander une aide adaptée.",
+            "ar": "يساعد فهم التهديد على التصرف: عزل الجهاز المشبوه وحماية الحسابات وطلب المساعدة المناسبة.",
+            "en": "Answer: Encrypts files and demands payment. Recognize the threat, isolate suspicious devices and seek appropriate help."
+          }
+        }
+      ]
+    },
+    {
+      "id": "final-check-section",
+      "title": {
+        "en": "Final Check",
+        "fr": "Bilan final",
+        "ar": "الاختبار النهائي"
+      },
+      "questions": [
+        {
+          "id": "malware-types",
+          "question": {
+            "en": "Q21: Viruses, worms, and Trojans are all examples of malware that can infect a computer.",
+            "fr": "Virus, vers et chevaux de Troie sont des logiciels malveillants.",
+            "ar": "الفيروسات والديدان وأحصنة طروادة برامج خبيثة."
+          },
+          "options": [
+            {
+              "en": "Correct",
+              "fr": "Vrai",
+              "ar": "صحيح"
+            },
+            {
+              "en": "Incorrect",
+              "fr": "Faux",
+              "ar": "خطأ"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "fr": "Gardez des copies séparées et testez la restauration. Une sauvegarde ne bloque pas une attaque mais aide à récupérer les fichiers.",
+            "ar": "احتفظ بنسخ منفصلة واختبر الاستعادة. لا يمنع النسخ الاحتياطي الهجوم لكنه يساعد على استرجاع الملفات.",
+            "en": "Answer: Correct. Separate, tested backups aid recovery; they do not prevent an attack."
+          }
+        },
+        {
+          "id": "ransomware",
+          "question": {
+            "en": "Q22: Ransomware attacks lock your files and demand payment for their release.",
+            "fr": "Un rançongiciel peut bloquer des fichiers et demander un paiement.",
+            "ar": "قد يحجب برنامج الفدية الملفات ويطلب المال."
+          },
+          "options": [
+            {
+              "en": "Correct",
+              "fr": "Vrai",
+              "ar": "صحيح"
+            },
+            {
+              "en": "Incorrect",
+              "fr": "Faux",
+              "ar": "خطأ"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "fr": "Gardez des copies séparées et testez la restauration. Une sauvegarde ne bloque pas une attaque mais aide à récupérer les fichiers.",
+            "ar": "احتفظ بنسخ منفصلة واختبر الاستعادة. لا يمنع النسخ الاحتياطي الهجوم لكنه يساعد على استرجاع الملفات.",
+            "en": "Answer: Correct. Separate, tested backups aid recovery; they do not prevent an attack."
+          }
+        },
+        {
+          "id": "file-backup",
+          "question": {
+            "en": "Q23: Regularly backing up your files is a good practice to prevent data loss from attacks.",
+            "fr": "Des sauvegardes régulières aident à limiter la perte de données après une attaque.",
+            "ar": "تساعد النسخ الاحتياطية المنتظمة على تقليل فقدان البيانات بعد الهجوم."
+          },
+          "options": [
+            {
+              "en": "Correct",
+              "fr": "Vrai",
+              "ar": "صحيح"
+            },
+            {
+              "en": "Incorrect",
+              "fr": "Faux",
+              "ar": "خطأ"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "fr": "Gardez des copies séparées et testez la restauration. Une sauvegarde ne bloque pas une attaque mais aide à récupérer les fichiers.",
+            "ar": "احتفظ بنسخ منفصلة واختبر الاستعادة. لا يمنع النسخ الاحتياطي الهجوم لكنه يساعد على استرجاع الملفات.",
+            "en": "Answer: Correct. Separate, tested backups aid recovery; they do not prevent an attack."
+          }
+        }
+      ]
+    }
+  ],
+  "tips": [
+    {
+      "title": {
+        "en": "🔒 Passwords",
+        "fr": "Mots de passe",
+        "ar": "كلمات المرور"
+      },
+      "do": {
+        "en": "Do: Use unique, complex passwords (e.g. passphrases with numbers & symbols).",
+        "fr": "Créer une phrase de passe unique par compte.",
+        "ar": "أنشئ عبارة مرور فريدة لكل حساب."
+      },
+      "dont": {
+        "en": "Don’t: Reuse the same password across multiple accounts.",
+        "fr": "Réutiliser un mot de passe sur plusieurs comptes.",
+        "ar": "استعمال كلمة المرور نفسها في عدة حسابات."
+      }
+    },
+    {
+      "title": {
+        "en": "📧 Phishing",
+        "fr": "Phishing",
+        "ar": "التصيد"
+      },
+      "do": {
+        "en": "Do: Hover over links to verify URLs before clicking.",
+        "fr": "Examiner les liens et vérifier via une source indépendante.",
+        "ar": "افحص الروابط وتحقق عبر مصدر مستقل."
+      },
+      "dont": {
+        "en": "Don’t: Open attachments from unknown or unexpected senders.",
+        "fr": "Ouvrir une pièce jointe inattendue sans vérification.",
+        "ar": "فتح مرفق غير متوقع دون تحقق."
+      }
+    },
+    {
+      "title": {
+        "en": "📶 Public Wi-Fi",
+        "fr": "Wi-Fi public",
+        "ar": "الواي فاي العام"
+      },
+      "do": {
+        "en": "Do: Connect through a trusted VPN whenever on public networks.",
+        "fr": "Préférer une connexion de confiance et des services chiffrés.",
+        "ar": "فضل اتصالاً موثوقاً وخدمات مشفرة."
+      },
+      "dont": {
+        "en": "Don’t: Access sensitive accounts (banking, email) on open Wi-Fi.",
+        "fr": "Penser qu'un VPN prouve la fiabilité d'un site.",
+        "ar": "الاعتقاد بأن VPN يثبت موثوقية الموقع."
+      }
+    },
+    {
+      "title": {
+        "en": "🛡️ Software",
+        "fr": "Mises à jour",
+        "ar": "التحديثات"
+      },
+      "do": {
+        "en": "Do: Keep your OS and applications up to date with the latest patches.",
+        "fr": "Mettre à jour le système et les applications depuis les sources officielles.",
+        "ar": "حدث النظام والتطبيقات من مصادر رسمية."
+      },
+      "dont": {
+        "en": "Don’t: Disable or ignore security alerts from your antivirus.",
+        "fr": "Ignorer les alertes de sécurité sans les examiner.",
+        "ar": "تجاهل تنبيهات الأمان دون فحصها."
+      }
+    },
+    {
+      "title": {
+        "en": "💾 Backups",
+        "fr": "Sauvegardes",
+        "ar": "النسخ الاحتياطية"
+      },
+      "do": {
+        "en": "Do: Schedule regular backups of important data (cloud or offline).",
+        "fr": "Planifier des copies séparées et tester leur restauration.",
+        "ar": "خطط لنسخ منفصلة واختبر استعادتها."
+      },
+      "dont": {
+        "en": "Don’t: Leave backups connected to the network – they can get encrypted by ransomware.",
+        "fr": "Laisser toutes les copies accessibles depuis le même appareil.",
+        "ar": "ترك جميع النسخ متاحة من الجهاز نفسه."
+      }
+    },
+    {
+      "title": {
+        "en": "🛡️ Phishing Protection",
+        "fr": "Protection contre le phishing",
+        "ar": "الحماية من التصيد"
+      },
+      "do": {
+        "en": "Do: Verify sender addresses and hover over links before clicking.",
+        "fr": "Vérifier l'expéditeur par un canal officiel indépendant.",
+        "ar": "تحقق من المرسل عبر قناة رسمية مستقلة."
+      },
+      "dont": {
+        "en": "Don’t: Enter credentials into forms linked from unsolicited emails.",
+        "fr": "Saisir ses identifiants via un lien reçu sans vérification.",
+        "ar": "إدخال بيانات الدخول عبر رابط مرسل دون تحقق."
+      }
+    },
+    {
+      "title": {
+        "en": "🚧 DDoS Defense",
+        "fr": "Défense DDoS",
+        "ar": "الدفاع ضد DDoS"
+      },
+      "do": {
+        "en": "Do: Use a CDN or DDoS protection service to absorb traffic spikes.",
+        "fr": "Pour un service web, configurer une protection adaptée et surveiller le trafic.",
+        "ar": "اضبط حماية مناسبة لخدمة الويب وراقب حركة البيانات."
+      },
+      "dont": {
+        "en": "Don’t: Expose your origin server directly to the public internet.",
+        "fr": "Exposer inutilement un serveur derrière une protection.",
+        "ar": "كشف خادم محمي دون حاجة."
+      }
+    },
+    {
+      "title": {
+        "en": "🐛 Malware Mitigation",
+        "fr": "Logiciels malveillants",
+        "ar": "البرامج الخبيثة"
+      },
+      "do": {
+        "en": "Do: Install reputable antivirus/anti-malware and scan regularly.",
+        "fr": "Garder les protections du système actives et à jour.",
+        "ar": "أبق حماية النظام مفعلة ومحدثة."
+      },
+      "dont": {
+        "en": "Don’t: Disable real-time protection or ignore suspicious pop-ups.",
+        "fr": "Désactiver les protections pour installer un fichier inconnu.",
+        "ar": "تعطيل الحماية لتثبيت ملف مجهول."
+      }
+    },
+    {
+      "title": {
+        "en": "🔄 Man-in-the-Middle Guard",
+        "fr": "Interception des communications",
+        "ar": "اعتراض الاتصالات"
+      },
+      "do": {
+        "en": "Do: Always use end-to-end encryption (HTTPS, VPN) on public networks.",
+        "fr": "Utiliser HTTPS et vérifier la destination attendue.",
+        "ar": "استعمل HTTPS وتحقق من الوجهة المتوقعة."
+      },
+      "dont": {
+        "en": "Don’t: Transmit sensitive data over unsecured channels.",
+        "fr": "Transmettre des secrets sur une connexion non chiffrée.",
+        "ar": "إرسال أسرار عبر اتصال غير مشفر."
+      }
+    },
+    {
+      "title": {
+        "en": "💰 Ransomware Readiness",
+        "fr": "Se préparer aux rançongiciels",
+        "ar": "الاستعداد لبرامج الفدية"
+      },
+      "do": {
+        "en": "Do: Keep frequent, offline backups of critical files.",
+        "fr": "Conserver des sauvegardes isolées et un plan de réaction.",
+        "ar": "احتفظ بنسخ معزولة وخطة استجابة."
+      },
+      "dont": {
+        "en": "Don’t: Pay ransom without consulting security experts.",
+        "fr": "Décider de payer sans demander une aide qualifiée.",
+        "ar": "اتخاذ قرار بالدفع دون مساعدة مؤهلة."
+      }
+    }
+  ],
+  "videos": [
+    {
+      "id": "short1",
+      "filename": "short1.mp4",
+      "title": {
+        "en": "Password Hacks 101",
+        "fr": "Mots de passe : les bases",
+        "ar": "أساسيات كلمات المرور"
+      },
+      "bytes": 15007751,
+      "sha256": "3aeb523d9c654783f377e3a13c860bcdce469a7f67c58fffa7cab9b342ece8e4",
+      "duration_seconds": 348.09000000000003
+    },
+    {
+      "id": "short2",
+      "filename": "short2.mp4",
+      "title": {
+        "en": "Spot the Scam",
+        "fr": "Repérer une arnaque",
+        "ar": "اكتشاف الاحتيال"
+      },
+      "bytes": 14978160,
+      "sha256": "5c6e12d49443c57ec7bb10088be316c9d34dbcde3eb46e92c3729ba4df5656d8",
+      "duration_seconds": 73.31
+    },
+    {
+      "id": "short3",
+      "filename": "short3.mp4",
+      "title": {
+        "en": "Secure Your WiFi",
+        "fr": "Sécuriser son Wi-Fi",
+        "ar": "تأمين الواي فاي"
+      },
+      "bytes": 14224257,
+      "sha256": "627763c6e85c481773a6892df0507bb14c0d25203018299b8dec1509bb4a121b",
+      "duration_seconds": 188.96
+    },
+    {
+      "id": "short4",
+      "filename": "short4.mp4",
+      "title": {
+        "en": "Phishing Attack",
+        "fr": "Comprendre le phishing",
+        "ar": "فهم التصيد"
+      },
+      "bytes": 6031399,
+      "sha256": "55278056b3dc14370a6db284461279f3fabf4eca4838caca3ac2eddcebd00eac",
+      "duration_seconds": 92.07
+    },
+    {
+      "id": "short5",
+      "filename": "short5.mp4",
+      "title": {
+        "en": "Cyber ensurance",
+        "fr": "Cyberassurance",
+        "ar": "التأمين السيبراني"
+      },
+      "bytes": 8244348,
+      "sha256": "1f6564bd4d055f6285e22137d5da56fb917d2a7341e5feae17ea2c999abe2f48",
+      "duration_seconds": 160.73
+    },
+    {
+      "id": "short6",
+      "filename": "short6.mp4",
+      "title": {
+        "en": "The Unseen Enemy",
+        "fr": "L'ennemi invisible",
+        "ar": "العدو الخفي"
+      },
+      "bytes": 2853896,
+      "sha256": "380c879e7b137c65aedccff38dc44434aec1418f7b089391c10e43c9b0fd55cd",
+      "duration_seconds": 60.05
+    },
+    {
+      "id": "short7",
+      "filename": "short7.mp4",
+      "title": {
+        "en": "CyberCrime",
+        "fr": "Cybercriminalité",
+        "ar": "الجريمة الإلكترونية"
+      },
+      "bytes": 3579663,
+      "sha256": "d8fd8e81a0a0eb1a1191ce005d235830930fa1084725eedc964c984a22b5a5cb",
+      "duration_seconds": 55.4
+    },
+    {
+      "id": "short8",
+      "filename": "short8.mp4",
+      "title": {
+        "en": "A ransomware story",
+        "fr": "Une histoire de rançongiciel",
+        "ar": "قصة برنامج فدية"
+      },
+      "bytes": 2617006,
+      "sha256": "03ac5f63a3e7ca45d52d523059951b3033d1c36a7502919bcba83d3a55edf689",
+      "duration_seconds": 73.68
+    },
+    {
+      "id": "short9",
+      "filename": "short9.mp4",
+      "title": {
+        "en": "Importance of Cyber Security",
+        "fr": "Pourquoi la cybersécurité compte",
+        "ar": "أهمية الأمن السيبراني"
+      },
+      "bytes": 7661858,
+      "sha256": "4261acdf0165d567aec278c15dd2c965d72fcadf85fda2c95ddfef119f355cd9",
+      "duration_seconds": 149.28
+    },
+    {
+      "id": "short10",
+      "filename": "short10.mp4",
+      "title": {
+        "en": "Cyber Safety",
+        "fr": "Sécurité numérique",
+        "ar": "السلامة الرقمية"
+      },
+      "bytes": 3364929,
+      "sha256": "abef869e7eae50fa41303fe074fe0f3628ea9b6e07a54f7b48fb13c164222d5c",
+      "duration_seconds": 123.44
+    },
+    {
+      "id": "short11",
+      "filename": "short11.mp4",
+      "title": {
+        "en": "Being safe on the internet",
+        "fr": "Se protéger sur Internet",
+        "ar": "الحماية على الإنترنت"
+      },
+      "bytes": 9596486,
+      "sha256": "1d23a8f9c72ac268087a99469136f06db3b629bc397896a9a3557fe277f599bc",
+      "duration_seconds": 177.93
+    }
+  ]
+}
