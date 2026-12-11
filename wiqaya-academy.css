@@ -1,4 +1,4 @@
-/* SAFETOK inherits WIQAYA's emerald, navy and typography tokens. */
+/* WIQAYA inherits WIQAYA's emerald, navy and typography tokens. */
 .st-head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:24px}.st-head>div{max-width:760px}.st-head>button{flex-shrink:0}.st-title{font-size:clamp(30px,4vw,48px);line-height:1.15;letter-spacing:-1px;margin:12px 0 16px}
 .st-metrics{margin:20px 0 10px}.st-metrics .ac-metric{background:linear-gradient(140deg,var(--bg-3),var(--bg-2))}
 .st-nav{display:flex;gap:6px;overflow-x:auto;margin:24px 0;border-bottom:1px solid var(--border);padding-bottom:12px}.st-tab{flex-shrink:0;min-height:44px;padding:10px 16px;color:var(--text-2);font-size:14px;background:transparent;border:1px solid transparent;border-radius:var(--r-sm)}.st-tab:hover,.st-tab.selected{background:var(--emerald-bg);color:var(--emerald-2);border-color:var(--emerald-border)}

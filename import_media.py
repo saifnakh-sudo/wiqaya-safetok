@@ -13,7 +13,7 @@ import tempfile
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
-CONTENT = json.loads((BASE / "safetok-content.json").read_text(encoding="utf-8"))
+CONTENT = json.loads((BASE / "wiqaya-content.json").read_text(encoding="utf-8"))
 
 
 def digest(path):

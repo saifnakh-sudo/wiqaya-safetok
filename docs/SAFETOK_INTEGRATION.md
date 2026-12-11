@@ -6,7 +6,7 @@ Review date: 2026-12-10. Target: `saifnakh-sudo/wiqaya-safetok`, branch `feat/ge
 
 The actual attachment `Safetok.rar` was retrieved from the referenced chat. Its SHA-256 is `5004de7e60ab6ba7149c0423537cdb5692ec87d468a7fddcade2f327b06e4e4b`. The `/mnt/data` reference did not exist on this Windows host; the attached archive itself was used. Original desktop files and the attachment remain unchanged.
 
-The archive was listed before extraction into an isolated working folder. It contained one directory, two regular HTML files and 11 regular MP4 files. No absolute paths, traversal entries, links or executables appeared in the listing. Original HTML scripts were reviewed as text, never executed. The archive is not committed. Its HTML and media checksums are recorded in `safetok-content.json`.
+The archive was listed before extraction into an isolated working folder. It contained one directory, two regular HTML files and 11 regular MP4 files. No absolute paths, traversal entries, links or executables appeared in the listing. Original HTML scripts were reviewed as text, never executed. The archive is not committed. Its HTML and media checksums are recorded in `wiqaya-content.json`.
 
 The dark and light pages have identical quiz, tip, video-title, achievement-title and leaderboard-name content. Their colors differ; the integration uses WIQAYA's navy/emerald tokens, Outfit, IBM Plex Mono and Noto Kufi Arabic. The original inline scripts and conflicting styles were replaced with external code that works under WIQAYA's existing script restrictions.
 
@@ -51,3 +51,8 @@ Local regression suite: 21 backend tests, three JavaScript syntax checks, existi
 Provider success and failure paths are mocked. All browser servers remove the API key and force the AI allowance to zero. **No paid provider calls were made.** The local dependency audit reported no known vulnerabilities for the resolved requirements (Flask 3.1.3, OpenAI 3.66.0); this is a point-in-time check. Live provider output, physical devices, other browser engines, public deployment and full accessibility certification remain unverified. The request allowance is per process, not a hard currency spending cap.
 
 GitHub CI also exercises the media-absent public checkout, without uploading any of the private videos. Local media, archives, databases, credentials, test artifacts and virtual environments are excluded from commits.
+
+
+## Wiqaya product naming
+
+On 2026-12-11 the product, interface, module assets and active API routes were renamed to WIQAYA. Original archive names remain here solely to retain accurate provenance and redistribution notices. The original local media folder and browser progress key remain compatible with the previous local setup.

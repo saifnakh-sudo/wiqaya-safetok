@@ -22,7 +22,7 @@ def start_server():
                 raise RuntimeError("Test server exited before becoming ready")
             try:
                 # New-route readiness proves the current integration is being served.
-                with urllib.request.urlopen(url + "api/safetok/media", timeout=1) as response:
+                with urllib.request.urlopen(url + "api/wiqaya/media", timeout=1) as response:
                     if response.status == 200:
                         return process, url
             except OSError:

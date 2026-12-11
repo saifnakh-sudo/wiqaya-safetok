@@ -1,5 +1,5 @@
 "use strict";
-// Genuine SAFETOK content inside WIQAYA. No analytics or paid API.
+// WIQAYA learning modules. No analytics or paid API.
 (() => {
     const key = "wiqaya-safetok-v1";
     let data, media = {}, activeTab = "shorts", originalEnglish = false;
@@ -25,8 +25,8 @@
     }
     async function loadContent() {
         if (!contentPromise) contentPromise = Promise.all([
-            fetch("/static/data/safetok-content.json").then(r => { if (!r.ok) throw Error("content"); return r.json(); }),
-            fetch("/api/safetok/media").then(r => { if (!r.ok) throw Error("media"); return r.json(); })
+            fetch("/static/data/wiqaya-content.json").then(r => { if (!r.ok) throw Error("content"); return r.json(); }),
+            fetch("/api/wiqaya/media").then(r => { if (!r.ok) throw Error("media"); return r.json(); })
         ]).then(([source, status]) => { data = source; media = status.videos; loadProgress(); })
           .catch(error => { contentPromise = undefined; throw error; });
         return contentPromise;
@@ -45,11 +45,11 @@
         const version = ++requestVersion;
         const root = document.getElementById("academyRoot");
         if (!data) {
-            root.replaceChildren(el("p", "ac-muted", text("Chargement de SAFETOK…", "جار تحميل سيفتوك…", "Loading SAFETOK…")));
+            root.replaceChildren(el("p", "ac-muted", text("Chargement de WIQAYA…", "جار تحميل وقاية…", "Loading WIQAYA…")));
             try { await loadContent(); }
             catch (_) {
                 if (version !== requestVersion) return;
-                root.replaceChildren(el("p", "ac-feedback", text("SAFETOK est indisponible. Réessayez.", "سيفتوك غير متاح. حاول مجدداً.", "SAFETOK is unavailable. Please retry.")), button(text("Réessayer", "إعادة المحاولة", "Retry"), renderAcademy));
+                root.replaceChildren(el("p", "ac-feedback", text("WIQAYA est indisponible. Réessayez.", "وقاية غير متاح. حاول مجدداً.", "WIQAYA is unavailable. Please retry.")), button(text("Réessayer", "إعادة المحاولة", "Retry"), renderAcademy));
                 return;
             }
         }
@@ -59,7 +59,7 @@
         root.dir = originalEnglish ? "ltr" : currentLanguage === "ar" ? "rtl" : "ltr";
         root.lang = originalEnglish ? "en" : currentLanguage;
         const head = el("div", "st-head"), identity = el("div");
-        identity.append(el("p", "ac-kicker", "WIQAYA / SAFETOK"), el("h1", "st-title", text("Un réflexe. Une longueur d’avance.", "خطوة واعية. حماية أفضل.", "Stream the Future, Secure Your World")), el("p", "ac-muted", text("Les shorts, quiz et défis du véritable SAFETOK. Apprenez, puis passez à l’action avec WIQAYA.", "فيديوهات واختبارات وتحديات سيفتوك الأصلية. تعلم ثم اتخذ خطوات الحماية مع وقاية.", "The genuine SAFETOK shorts, quizzes, tips, achievements and ranking — connected to WIQAYA.")));
+        identity.append(el("p", "ac-kicker", "WIQAYA"), el("h1", "st-title", text("Un réflexe. Une longueur d’avance.", "خطوة واعية. حماية أفضل.", "Stream the Future, Secure Your World")), el("p", "ac-muted", text("Apprenez les bons réflexes avec les vidéos, les quiz et les défis de WIQAYA.", "تعلم السلوك الآمن مع فيديوهات واختبارات وتحديات وقاية.", "Learn cyber safety with WIQAYA videos, quizzes, tips and challenges.")));
         const language = button(originalEnglish ? "FR / عربي" : "Original · EN", () => { originalEnglish = !originalEnglish; renderAcademy(); });
         language.setAttribute("aria-pressed", String(originalEnglish));
         head.append(identity, language); root.append(head);
@@ -72,7 +72,7 @@
         const progress = el("progress", "ac-progress"); progress.id = "st-progress"; progress.max = questions().length; progress.value = solved.size; progress.setAttribute("aria-label", text("Progression des quiz", "تقدم الاختبارات", "Quiz progress"));
         root.append(metrics, progress);
         if (!storageAvailable) root.append(el("p", "st-notice", text("Stockage indisponible : votre progression dure uniquement cette session.", "التخزين غير متاح: يستمر التقدم في هذه الجلسة فقط.", "Storage is unavailable; progress lasts only for this session.")));
-        const nav = el("nav", "st-nav"); nav.setAttribute("aria-label", text("Rubriques SAFETOK", "أقسام سيفتوك", "SAFETOK sections"));
+        const nav = el("nav", "st-nav"); nav.setAttribute("aria-label", text("Rubriques WIQAYA", "أقسام وقاية", "WIQAYA sections"));
         const tabs = [
             ["shorts", "01", text("Shorts", "فيديوهات", "Shorts")], ["quizzes", "02", text("Quiz", "اختبارات", "Quizzes")],
             ["tips", "03", text("Conseils", "نصائح", "Tips")], ["badges", "04", text("Badges", "شارات", "Achievements")],
@@ -101,7 +101,7 @@
         const video = data.videos.find(v => v.id === selectedVideo) || data.videos[0];
         const feature = el("div", "st-feature"), player = el("div", "st-player");
         if (media[video.filename]) {
-            const film = el("video"); film.controls = true; film.playsInline = true; film.preload = "metadata"; film.src = "/media/safetok/" + video.filename;
+            const film = el("video"); film.controls = true; film.playsInline = true; film.preload = "metadata"; film.src = "/media/wiqaya/" + video.filename;
             film.setAttribute("aria-label", content(video.title));
             const status = el("p", "ac-muted"); status.setAttribute("role", "status");
             film.addEventListener("ended", () => { watched.add(video.id); saveProgress(); updateMetrics(); status.textContent = text("Vidéo terminée · +25 points une seule fois", "اكتمل الفيديو · 25 نقطة مرة واحدة", "Video completed · 25 points awarded once"); });
@@ -111,10 +111,10 @@
             player.append(el("span", "st-play-symbol", "▷"), el("h3", "", text("Vidéo locale non installée", "الفيديو المحلي غير مثبت", "Local video not installed")), el("p", "ac-muted", text("Les vidéos originales restent locales en attendant la vérification des droits. Consultez le guide d’installation du projet.", "تبقى الفيديوهات الأصلية محلية إلى حين التحقق من الحقوق. راجع دليل تثبيت المشروع.", "Original videos stay local pending rights verification. See the project setup guide.")));
         }
         const about = el("div", "st-feature-copy");
-        about.append(el("p", "ac-kicker", `SAFETOK / ${String(data.videos.indexOf(video) + 1).padStart(2, "0")} · 11`), el("h2", "", content(video.title)), el("p", "ac-muted", text("Une courte vidéo pour découvrir les risques numériques. Testez ensuite vos réflexes dans les quiz.", "فيديو قصير لفهم المخاطر الرقمية. اختبر مهاراتك بعده في الاختبارات.", "Discover digital risks in a short video. Then test your reflexes in the quizzes.")), button(text("Passer aux quiz →", "انتقل للاختبارات ←", "Try the quizzes →"), () => chooseTab("quizzes"), "btn-primary"), el("p", "st-small ac-muted", text("Médias originaux, langues et son d’origine. Aucune transcription n’était fournie dans l’archive.", "وسائط أصلية بلغاتها وأصواتها. لم يتضمن الأرشيف نصوصاً مفرغة.", "Original media, language and audio. No transcripts were supplied in the archive.")));
+        about.append(el("p", "ac-kicker", `WIQAYA / ${String(data.videos.indexOf(video) + 1).padStart(2, "0")} · 11`), el("h2", "", content(video.title)), el("p", "ac-muted", text("Une courte vidéo pour découvrir les risques numériques. Testez ensuite vos réflexes dans les quiz.", "فيديو قصير لفهم المخاطر الرقمية. اختبر مهاراتك بعده في الاختبارات.", "Discover digital risks in a short video. Then test your reflexes in the quizzes.")), button(text("Passer aux quiz →", "انتقل للاختبارات ←", "Try the quizzes →"), () => chooseTab("quizzes"), "btn-primary"), el("p", "st-small ac-muted", text("Médias originaux, langues et son d’origine. Aucune transcription n’était fournie dans l’archive.", "وسائط أصلية بلغاتها وأصواتها. لم يتضمن الأرشيف نصوصاً مفرغة.", "Original media, language and audio. No transcripts were supplied in the archive.")));
         feature.append(player, about); panel.append(feature);
-        const toolbar = el("div", "st-toolbar"); toolbar.append(el("h2", "", text("La collection SAFETOK", "مجموعة سيفتوك", "SAFETOK collection")), button(text("Actualiser les médias", "تحديث الوسائط", "Refresh media"), async () => {
-            try { const response = await fetch("/api/safetok/media"); if (!response.ok) throw Error(); media = (await response.json()).videos; renderAcademy(); }
+        const toolbar = el("div", "st-toolbar"); toolbar.append(el("h2", "", text("La collection WIQAYA", "مجموعة وقاية", "WIQAYA collection")), button(text("Actualiser les médias", "تحديث الوسائط", "Refresh media"), async () => {
+            try { const response = await fetch("/api/wiqaya/media"); if (!response.ok) throw Error(); media = (await response.json()).videos; renderAcademy(); }
             catch (_) { toolbar.append(el("p", "ac-feedback", text("Actualisation impossible. Réessayez.", "تعذر التحديث. حاول مجدداً.", "Refresh failed. Try again."))); }
         })); panel.append(toolbar);
         const grid = el("div", "st-video-grid");
@@ -126,7 +126,7 @@
     }
 
     function renderQuizzes(panel) {
-        panel.append(el("h2", "", text("Testez vos réflexes, thème par thème.", "اختبر مهاراتك حسب الموضوع.", "Test your cyber knowledge.")), el("p", "ac-muted", text("23 questions du SAFETOK original. Réessayez librement ; chaque réussite compte une seule fois.", "23 سؤالاً من سيفتوك الأصلي. حاول مجدداً بحرية؛ يحسب كل نجاح مرة واحدة.", "23 original SAFETOK questions. Retry freely; each solved question counts once.")));
+        panel.append(el("h2", "", text("Testez vos réflexes, thème par thème.", "اختبر مهاراتك حسب الموضوع.", "Test your cyber knowledge.")), el("p", "ac-muted", text("23 questions pour tester vos réflexes. Réessayez librement ; chaque réussite compte une seule fois.", "23 سؤالاً لاختبار مهاراتك. حاول مجدداً بحرية؛ يحسب كل نجاح مرة واحدة.", "23 questions to test your cyber safety skills. Retry freely; each solved question counts once.")));
         data.groups.forEach((group, index) => {
             const details = el("details", "st-quiz-group"); details.open = index === 0;
             details.append(el("summary", "", `${String(index + 1).padStart(2, "0")}  ${content(group.title)} · ${group.questions.length}`));
@@ -165,13 +165,13 @@
         } panel.append(grid, el("p", "ac-muted", text("Badges de pratique locale, sans certification de sécurité.", "شارات تدريب محلية وليست شهادة أمنية.", "Local practice badges, not security certification.")));
     }
     function renderRanking(panel) {
-        panel.append(el("h2", "", text("Votre place dans le défi SAFETOK", "مكانك في تحدي سيفتوك", "SAFETOK cyber ranking")), el("p", "st-notice", text("Classement illustratif : les trois profils sont fictifs. Votre progression vient de vos quiz, sans réseau mondial ni suivi d’autres personnes.", "ترتيب توضيحي: الملفات الثلاثة افتراضية. تقدمك من اختباراتك دون شبكة عالمية أو تتبع لأشخاص آخرين.", "Illustrative ranking: the three profiles are fictional. Your progress comes from solved quizzes; there is no global network or tracking of other people.")));
+        panel.append(el("h2", "", text("Votre place dans le défi WIQAYA", "مكانك في تحدي وقاية", "WIQAYA cyber ranking")), el("p", "st-notice", text("Classement illustratif : les trois profils sont fictifs. Votre progression vient de vos quiz, sans réseau mondial ni suivi d’autres personnes.", "ترتيب توضيحي: الملفات الثلاثة افتراضية. تقدمك من اختباراتك دون شبكة عالمية أو تتبع لأشخاص آخرين.", "Illustrative ranking: the three profiles are fictional. Your progress comes from solved quizzes; there is no global network or tracking of other people.")));
         const rows = [["GhostProtocol", 100], ["CyberPhantom", 95], ["NeonSamurai", 90], [text("Vous · cet appareil", "أنت · هذا الجهاز", "You · this device"), Math.round(solved.size / questions().length * 100)]]; rows.sort((a,b) => b[1] - a[1]);
         const list = el("ol", "st-ranking");
         rows.forEach(([name, score], index) => { const item = el("li"), progress = el("progress", "ac-progress"); progress.max = 100; progress.value = score; progress.setAttribute("aria-label", name); item.append(el("span", "st-rank-number", String(index + 1).padStart(2, "0")), el("strong", "", name), progress, el("span", "", `${score}%`)); list.append(item); }); panel.append(list);
     }
     function exportProgress() {
-        const value = { project: "WIQAYA / SAFETOK", scope: "Local practice only; no certification", quizzesSolved: [...solved], videosCompleted: [...watched], wiqayaStories: [...completed], points: solved.size * 100 + watched.size * 25 };
-        const url = URL.createObjectURL(new Blob([JSON.stringify(value, null, 2)], {type: "application/json"})), link = el("a"); link.href = url; link.download = "wiqaya-safetok-progress.json"; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+        const value = { project: "WIQAYA", scope: "Local practice only; no certification", quizzesSolved: [...solved], videosCompleted: [...watched], wiqayaStories: [...completed], points: solved.size * 100 + watched.size * 25 };
+        const url = URL.createObjectURL(new Blob([JSON.stringify(value, null, 2)], {type: "application/json"})), link = el("a"); link.href = url; link.download = "wiqaya-progression.json"; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 })();

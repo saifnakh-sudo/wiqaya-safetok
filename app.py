@@ -19,9 +19,9 @@ from pathlib import Path
 app = Flask(__name__)
 app.config.update(SECRET_KEY=os.environ.get("WIQAYA_SECRET_KEY") or os.urandom(32), MAX_CONTENT_LENGTH=16384)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-SAFETOK_CONTENT = json.loads((Path(BASE_DIR) / "safetok-content.json").read_text(encoding="utf-8"))
-SAFETOK_FILES = {video["filename"] for video in SAFETOK_CONTENT["videos"]}
-app.config["SAFETOK_MEDIA_DIR"] = os.environ.get("SAFETOK_MEDIA_DIR", os.path.join(BASE_DIR, "private_media", "safetok"))
+WIQAYA_CONTENT = json.loads((Path(BASE_DIR) / "wiqaya-content.json").read_text(encoding="utf-8"))
+WIQAYA_FILES = {video["filename"] for video in WIQAYA_CONTENT["videos"]}
+app.config["WIQAYA_MEDIA_DIR"] = os.environ.get("WIQAYA_MEDIA_DIR", os.path.join(BASE_DIR, "private_media", "safetok"))
 limits = defaultdict(deque)
 limit_lock = Lock()
 
@@ -286,34 +286,34 @@ def academy_script():
     return send_from_directory(BASE_DIR, "academy.js")
 
 
-@app.get("/static/js/safetok.js")
-def safetok_script():
-    return send_from_directory(BASE_DIR, "safetok.js")
+@app.get("/static/js/wiqaya-academy.js")
+def wiqaya_script():
+    return send_from_directory(BASE_DIR, "wiqaya-academy.js")
 
 
-@app.get("/static/css/safetok.css")
-def safetok_style():
-    return send_from_directory(BASE_DIR, "safetok.css")
+@app.get("/static/css/wiqaya-academy.css")
+def wiqaya_style():
+    return send_from_directory(BASE_DIR, "wiqaya-academy.css")
 
 
-@app.get("/static/data/safetok-content.json")
-def safetok_content():
-    return jsonify(SAFETOK_CONTENT)
+@app.get("/static/data/wiqaya-content.json")
+def wiqaya_content():
+    return jsonify(WIQAYA_CONTENT)
 
 
-@app.get("/api/safetok/media")
-def safetok_media_status():
-    folder = Path(app.config["SAFETOK_MEDIA_DIR"])
-    return jsonify(videos={name: (folder / name).is_file() and not (folder / name).is_symlink() for name in sorted(SAFETOK_FILES)})
+@app.get("/api/wiqaya/media")
+def wiqaya_media_status():
+    folder = Path(app.config["WIQAYA_MEDIA_DIR"])
+    return jsonify(videos={name: (folder / name).is_file() and not (folder / name).is_symlink() for name in sorted(WIQAYA_FILES)})
 
 
-@app.get("/media/safetok/<filename>")
-def safetok_media(filename):
+@app.get("/media/wiqaya/<filename>")
+def wiqaya_media(filename):
     # No general file-serving endpoint: only the eleven inventoried MP4 files.
-    file = Path(app.config["SAFETOK_MEDIA_DIR"]) / filename
-    if filename not in SAFETOK_FILES or file.is_symlink() or not file.is_file():
+    file = Path(app.config["WIQAYA_MEDIA_DIR"]) / filename
+    if filename not in WIQAYA_FILES or file.is_symlink() or not file.is_file():
         abort(404)
-    response = send_from_directory(app.config["SAFETOK_MEDIA_DIR"], filename, conditional=True, mimetype="video/mp4")
+    response = send_from_directory(app.config["WIQAYA_MEDIA_DIR"], filename, conditional=True, mimetype="video/mp4")
     response.headers["Cache-Control"] = "private, max-age=3600"
     return response
 

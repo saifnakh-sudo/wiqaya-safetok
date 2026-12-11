@@ -9,7 +9,7 @@ import urllib.request
 from playwright.sync_api import sync_playwright, expect
 from smoke_support import start_server
 
-CONTENT = json.loads(Path("safetok-content.json").read_text(encoding="utf-8"))
+CONTENT = json.loads(Path("wiqaya-content.json").read_text(encoding="utf-8"))
 
 
 def main():
@@ -39,7 +39,7 @@ def main():
                 expect(page.locator("#st-quiz-metric")).to_have_text("0/23")
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "Page overflows horizontally"
                 # Check actual media where privately installed; CI explicitly tests absence.
-                status = page.request.get(base_url + "api/safetok/media").json()["videos"]
+                status = page.request.get(base_url + "api/wiqaya/media").json()["videos"]
                 if all(status.values()):
                     for video in CONTENT["videos"]:
                         page.locator(f'[data-video="{video["id"]}"]').click()
@@ -59,7 +59,7 @@ def main():
                 else:
                     expect(page.locator(".st-player")).to_contain_text("Vidéo locale non installée")
                 page.evaluate("() => scrollTo({top:0,behavior:'instant'})")
-                page.screenshot(path=f"browser-evidence/{width}-safetok-shorts.png", full_page=True)
+                page.screenshot(path=f"browser-evidence/{width}-wiqaya-shorts.png", full_page=True)
                 page.locator('[data-tab="quizzes"]').focus()
                 page.keyboard.press("Enter")
                 expect(page.locator(".st-question")).to_have_count(23)
@@ -78,7 +78,7 @@ def main():
                 expect(page.locator("#st-quiz-metric")).to_have_text("23/23")
                 expect(page.locator("#st-progress")).to_have_attribute("value", "23")
                 page.evaluate("() => scrollTo({top:0,behavior:'instant'})")
-                page.screenshot(path=f"browser-evidence/{width}-safetok-quizzes.png", full_page=True)
+                page.screenshot(path=f"browser-evidence/{width}-wiqaya-quizzes.png", full_page=True)
                 page.reload()
                 page.locator('[data-screen="academy"]').click()
                 expect(page.locator("#st-quiz-metric")).to_have_text("23/23")
@@ -92,7 +92,7 @@ def main():
                 page.locator('[data-action="language"][data-target="ar"]').click()
                 expect(page.locator("#academyRoot")).to_have_attribute("dir", "rtl")
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "RTL page overflows"
-                page.screenshot(path=f"browser-evidence/{width}-safetok-arabic.png", full_page=True)
+                page.screenshot(path=f"browser-evidence/{width}-wiqaya-arabic.png", full_page=True)
                 page.get_by_role("button", name="Original · EN", exact=True).click()
                 expect(page.locator("#academyRoot")).to_have_attribute("lang", "en")
                 expect(page.locator("#st-panel")).to_contain_text("Tips, do’s & don’ts.")
@@ -108,11 +108,11 @@ def main():
                 assert not failed, failed
                 assert not external, external
                 context.close()
-                print(f"SAFETOK {width}x{height}: PASS; private videos installed={all(status.values())}", flush=True)
+                print(f"WIQAYA {width}x{height}: PASS; private videos installed={all(status.values())}", flush=True)
             # Public checkout: no media fetches or broken players when videos are absent.
             context = browser.new_context()
             context.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base_url) else route.abort())
-            context.route("**/api/safetok/media", lambda route: route.fulfill(json={"videos": {v["filename"]: False for v in CONTENT["videos"]}}))
+            context.route("**/api/wiqaya/media", lambda route: route.fulfill(json={"videos": {v["filename"]: False for v in CONTENT["videos"]}}))
             page = context.new_page()
             page.goto(base_url)
             page.locator('[data-screen="academy"]').click()
@@ -124,7 +124,7 @@ def main():
             # Damaged local progress and unavailable storage remain usable.
             context = browser.new_context()
             context.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base_url) else route.abort())
-            context.add_init_script("localStorage.setItem('wiqaya-safetok-v1','{broken'); Storage.prototype.setItem = function(){throw new Error('storage disabled')}")
+            context.add_init_script("localStorage.setItem('wiqaya-wiqaya-v1','{broken'); Storage.prototype.setItem = function(){throw new Error('storage disabled')}")
             page = context.new_page()
             page.goto(base_url)
             page.locator('[data-screen="academy"]').click()
